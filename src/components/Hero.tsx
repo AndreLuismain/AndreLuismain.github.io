@@ -111,17 +111,17 @@ export function Hero({ lang, onOpenResume }: HeroProps) {
             {/* Enlarged Rotating Typewriter Subtitle */}
             <div
               aria-live="polite"
-              className="mt-5 flex min-h-[2.5rem] items-center font-mono text-2xl font-medium sm:min-h-[3rem] md:text-3xl"
+              className="mt-4 flex min-h-[3.25rem] items-center py-1 font-mono text-2xl font-medium leading-[1.3] sm:min-h-[3.75rem] md:text-3xl"
             >
               <span className="mr-2.5 text-[#C9A461]" aria-hidden="true">
                 &gt;
               </span>
-              <span className="bg-gradient-to-r from-[#C9A461] via-[#E8D3B0] to-[#F2DFB6] bg-clip-text text-transparent">
+              <span className="inline-block bg-gradient-to-r from-[#C9A461] via-[#E8D3B0] to-[#F2DFB6] bg-clip-text py-1.5 leading-[1.3] text-transparent">
                 {typedText}
               </span>
               <span
                 aria-hidden="true"
-                className="animate-cursor-blink ml-1.5 inline-block h-7 w-[3px] rounded-full bg-[#D6B98C] md:h-8"
+                className="animate-cursor-blink ml-1.5 inline-block h-7 w-[3px] shrink-0 rounded-full bg-[#D6B98C] md:h-8"
               />
             </div>
 

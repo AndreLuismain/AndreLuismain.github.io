@@ -61,9 +61,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
           {/* Animated Dynamic Typewriter Headline */}
           <h2
             aria-live="polite"
-            className="mt-3 flex min-h-[3.2rem] items-center text-3xl font-bold tracking-tight text-[#F7F5F0] sm:min-h-[3.75rem] sm:text-4xl lg:text-5xl"
+            className="mt-3 flex min-h-[4.25rem] flex-wrap items-center py-1 text-3xl font-bold leading-[1.28] tracking-tight text-[#F7F5F0] sm:min-h-[4.75rem] sm:text-4xl lg:text-5xl"
           >
-            <span className="bg-gradient-to-r from-[#F7F5F0] via-[#E8D3B0] to-[#D6B98C] bg-clip-text text-transparent">
+            <span className="inline-block bg-gradient-to-r from-[#F7F5F0] via-[#E8D3B0] to-[#D6B98C] bg-clip-text py-1.5 leading-[1.28] text-transparent">
               {animatedHeadline}
             </span>
             <span

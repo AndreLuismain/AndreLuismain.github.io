@@ -125,11 +125,13 @@ export function ExperienceSection({ lang }: ExperienceSectionProps) {
                 ))}
               </div>
 
-              {/* Bottom Sand/Gold Gradient Accent Bar */}
+              {/* Bottom Sand/Gold Gradient Accent Bar (clipped to card radius without clipping popovers) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] rounded-b-2xl bg-gradient-to-r from-[#C9A461] via-[#D6B98C] to-[#F2DFB6] opacity-70 transition-opacity duration-300 group-hover:opacity-100"
-              />
+                className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+              >
+                <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#C9A461] via-[#D6B98C] to-[#F2DFB6] opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
+              </div>
             </motion.article>
           ))}
         </div>
