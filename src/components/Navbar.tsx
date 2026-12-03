@@ -48,8 +48,8 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
         scrolled
-          ? 'border-b border-white/[0.08] bg-[#0A0A0A]/85 backdrop-blur-md'
-          : 'border-b border-transparent bg-[#0A0A0A]/60 backdrop-blur-sm'
+          ? 'border-b border-[#292E42] bg-[#16161E]/90 backdrop-blur-md'
+          : 'border-b border-[#292E42]/60 bg-[#16161E]/75 backdrop-blur-md'
       }`}
     >
       <nav
@@ -58,10 +58,10 @@ export function Navbar() {
       >
         <a
           href="#topo"
-          className="group inline-flex items-center gap-1.5 font-mono text-sm font-medium tracking-tight text-zinc-100 transition-colors hover:text-white"
+          className="group inline-flex items-center gap-2 font-mono text-sm font-medium tracking-tight text-[#C0CAF5] transition-colors hover:text-[#7AA2F7]"
         >
           <span
-            className="h-1.5 w-1.5 rounded-full bg-emerald-400 transition-transform duration-200 group-hover:scale-125"
+            className="h-1.5 w-1.5 rounded-full bg-[#7AA2F7] transition-transform duration-200 group-hover:scale-125 group-hover:bg-[#7DCFFF]"
             aria-hidden="true"
           />
           <span>{SITE.brand}</span>
@@ -78,8 +78,8 @@ export function Navbar() {
                     href={item.href}
                     className={`text-sm transition-colors duration-150 ${
                       isActive
-                        ? 'text-zinc-100'
-                        : 'text-zinc-400 hover:text-zinc-100'
+                        ? 'font-medium text-[#7AA2F7]'
+                        : 'text-[#A9B1D6] hover:text-[#7AA2F7]'
                     }`}
                   >
                     {item.label}
@@ -89,14 +89,14 @@ export function Navbar() {
             })}
           </ul>
 
-          <span className="h-4 w-px bg-white/[0.1]" aria-hidden="true" />
+          <span className="h-4 w-px bg-[#292E42]" aria-hidden="true" />
 
           <a
             href={SITE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub de André Luís"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-zinc-400 transition-colors duration-150 hover:bg-white/[0.06] hover:text-zinc-100"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#A9B1D6] transition-colors duration-150 hover:bg-[#24283B] hover:text-[#7AA2F7]"
           >
             <GitHubIcon className="h-[18px] w-[18px]" />
           </a>
@@ -109,7 +109,7 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub de André Luís"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[#A9B1D6] transition-colors hover:bg-[#24283B] hover:text-[#7AA2F7]"
           >
             <GitHubIcon className="h-[18px] w-[18px]" />
           </a>
@@ -118,7 +118,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/[0.08] bg-[#14171C] text-zinc-300 transition-colors hover:border-white/[0.16] hover:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#292E42] bg-[#24283B] text-[#C0CAF5] transition-colors hover:border-[#414868] hover:text-[#7AA2F7]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -127,14 +127,14 @@ export function Navbar() {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="border-t border-white/[0.08] bg-[#0A0A0A]/95 px-6 py-4 backdrop-blur-md md:hidden">
+        <div className="border-t border-[#292E42] bg-[#16161E]/95 px-6 py-4 backdrop-blur-md md:hidden">
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-md px-2 py-2.5 text-sm text-zinc-300 transition-colors hover:bg-white/[0.04] hover:text-white"
+                  className="block rounded-md px-2 py-2.5 text-sm text-[#A9B1D6] transition-colors hover:bg-[#24283B] hover:text-[#7AA2F7]"
                 >
                   {item.label}
                 </a>

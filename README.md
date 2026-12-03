@@ -40,7 +40,7 @@ portfolio/
 
 ## Como Atualizar o Conteúdo
 
-Todo o texto, projetos, tecnologias, linha do tempo e links de contato ficam centralizados em `src/data/portfolio.ts`. Para atualizar seu LinkedIn e e-mail antes do deploy, edite o objeto `CONTACT` ao final do arquivo.
+Todo o texto, projetos, tecnologias, linha do tempo e links de contato ficam centralizados em `src/data/portfolio.ts`. O tema visual segue a paleta oficial **Tokyo Night** (`#1A1B26`, `#24283B`, `#16161E`, `#C0CAF5`, `#A9B1D6`, `#565F89`, `#7AA2F7`, `#BB9AF7`, `#7DCFFF`, `#9ECE6A`).
 
 ## Execução Local
 

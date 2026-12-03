@@ -9,7 +9,7 @@ import { TimelineSection } from './components/TimelineSection';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F4F4F5]">
+    <div className="min-h-screen bg-[#1A1B26] text-[#C0CAF5]">
       <Navbar />
       <main>
         <Hero />

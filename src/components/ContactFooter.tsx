@@ -7,9 +7,6 @@ import { Reveal } from './Reveal';
 export function ContactFooter() {
   const [copied, setCopied] = useState(false);
 
-  const isPlaceholderLinkedin = CONTACT.linkedin.url.startsWith('[');
-  const isPlaceholderEmail = CONTACT.email.startsWith('[');
-
   async function handleCopyEmail() {
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -34,14 +31,14 @@ export function ContactFooter() {
   return (
     <footer
       id="contato"
-      className="scroll-mt-24 border-t border-white/[0.06] pt-20 pb-12 sm:pt-24"
+      className="scroll-mt-24 border-t border-[#292E42] bg-[#16161E] pt-20 pb-12 sm:pt-24"
     >
       <div className="mx-auto max-w-5xl px-6">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-emerald-400/90">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#7AA2F7]">
             05 · Contato
           </p>
-          <h2 className="mt-3 max-w-2xl text-2xl font-semibold leading-snug tracking-[-0.02em] text-zinc-100 sm:text-3xl">
+          <h2 className="mt-3 max-w-2xl text-2xl font-semibold leading-snug tracking-[-0.02em] text-[#C0CAF5] sm:text-3xl">
             {CONTACT.headline}
           </h2>
 
@@ -51,56 +48,53 @@ export function ContactFooter() {
               href={CONTACT.github.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#14171C] px-4 py-3.5 transition-all duration-150 hover:border-white/[0.16] hover:bg-[#171B21]"
+              className="group flex items-center justify-between rounded-xl border border-[#292E42] bg-[#24283B] px-4 py-3.5 transition-all duration-150 hover:border-[#414868]"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <GitHubIcon className="h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zinc-100" />
+                <GitHubIcon className="h-4 w-4 shrink-0 text-[#7AA2F7] transition-colors group-hover:text-[#7DCFFF]" />
                 <div className="min-w-0">
-                  <p className="text-xs text-zinc-500">{CONTACT.github.label}</p>
-                  <p className="truncate font-mono text-xs text-zinc-200">
+                  <p className="font-mono text-[11px] text-[#565F89]">
+                    {CONTACT.github.label}
+                  </p>
+                  <p className="truncate font-mono text-xs text-[#C0CAF5] transition-colors group-hover:text-[#7AA2F7]">
                     {CONTACT.github.handle}
                   </p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#565F89] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#7AA2F7]" />
             </a>
 
             {/* LinkedIn */}
             <a
-              href={isPlaceholderLinkedin ? '#contato' : CONTACT.linkedin.url}
-              target={isPlaceholderLinkedin ? undefined : '_blank'}
-              rel={isPlaceholderLinkedin ? undefined : 'noopener noreferrer'}
-              title={
-                isPlaceholderLinkedin
-                  ? 'Atualize CONTACT.linkedin em src/data/portfolio.ts'
-                  : 'Abrir perfil no LinkedIn'
-              }
-              className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#14171C] px-4 py-3.5 transition-all duration-150 hover:border-white/[0.16] hover:bg-[#171B21]"
+              href={CONTACT.linkedin.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between rounded-xl border border-[#292E42] bg-[#24283B] px-4 py-3.5 transition-all duration-150 hover:border-[#414868]"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <LinkedInIcon className="h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zinc-100" />
+                <LinkedInIcon className="h-4 w-4 shrink-0 text-[#7AA2F7] transition-colors group-hover:text-[#7DCFFF]" />
                 <div className="min-w-0">
-                  <p className="text-xs text-zinc-500">
+                  <p className="font-mono text-[11px] text-[#565F89]">
                     {CONTACT.linkedin.label}
                   </p>
-                  <p className="truncate font-mono text-xs text-zinc-200">
+                  <p className="truncate font-mono text-xs text-[#C0CAF5] transition-colors group-hover:text-[#7AA2F7]">
                     {CONTACT.linkedin.handle}
                   </p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#565F89] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#7AA2F7]" />
             </a>
 
             {/* E-mail + Copiar */}
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#14171C] px-4 py-3.5 transition-colors duration-150 hover:border-white/[0.16]">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#292E42] bg-[#24283B] px-4 py-3.5 transition-colors duration-150 hover:border-[#414868]">
               <a
-                href={isPlaceholderEmail ? '#contato' : `mailto:${CONTACT.email}`}
-                className="flex min-w-0 flex-1 items-center gap-3"
+                href={`mailto:${CONTACT.email}`}
+                className="group flex min-w-0 flex-1 items-center gap-3"
               >
-                <Mail className="h-4 w-4 shrink-0 text-zinc-400" />
+                <Mail className="h-4 w-4 shrink-0 text-[#7DCFFF]" />
                 <div className="min-w-0">
-                  <p className="text-xs text-zinc-500">E-mail</p>
-                  <p className="truncate font-mono text-xs text-zinc-200">
+                  <p className="font-mono text-[11px] text-[#565F89]">E-mail</p>
+                  <p className="truncate font-mono text-xs text-[#C0CAF5] transition-colors group-hover:text-[#7DCFFF]">
                     {CONTACT.email}
                   </p>
                 </div>
@@ -112,8 +106,8 @@ export function ContactFooter() {
                 aria-label="Copiar endereço de e-mail"
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-[11px] transition-all duration-150 cursor-pointer ${
                   copied
-                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                    : 'border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:border-white/[0.18] hover:text-white'
+                    ? 'border-[#9ECE6A]/40 bg-[#9ECE6A]/10 text-[#9ECE6A]'
+                    : 'border-[#292E42] bg-[#1A1B26] text-[#A9B1D6] hover:border-[#414868] hover:text-[#7AA2F7]'
                 }`}
               >
                 {copied ? (
@@ -131,7 +125,7 @@ export function ContactFooter() {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-8 font-mono text-xs text-zinc-500 sm:flex-row sm:items-center">
+          <div className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-[#292E42] pt-8 font-mono text-xs text-[#565F89] sm:flex-row sm:items-center">
             <p>
               © {SITE.copyrightYear} {SITE.name}
             </p>

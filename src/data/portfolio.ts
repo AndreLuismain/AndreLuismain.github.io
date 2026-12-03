@@ -239,11 +239,10 @@ export const CONTACT = {
     handle: 'github.com/AndreLuismain',
     url: 'https://github.com/AndreLuismain',
   },
-  // Substitua os placeholders abaixo pelos seus dados reais antes do deploy
   linkedin: {
     label: 'LinkedIn',
-    handle: '[SEU_LINKEDIN]',
-    url: '[SEU_LINKEDIN]',
+    handle: 'linkedin.com/in/andré-luís-main',
+    url: 'https://www.linkedin.com/in/andr%C3%A9-lu%C3%ADs-main/',
   },
-  email: '[SEU_EMAIL]',
+  email: 'andreluis.souza@usp.br',
 } as const;
