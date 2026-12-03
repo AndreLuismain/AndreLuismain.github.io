@@ -1,0 +1,874 @@
+export type Language = 'pt' | 'en';
+
+export type SectionId =
+  | 'home'
+  | 'sobre'
+  | 'projetos'
+  | 'experiencia'
+  | 'formacao'
+  | 'contato';
+
+export type TermKey =
+  | 'FAPESP'
+  | 'ICMC-USP'
+  | 'ANEEL'
+  | 'CREA'
+  | 'Pelegrino'
+  | 'SENAI';
+
+export interface TermPopupContent {
+  label: string;
+  fullName: string;
+  badge: string;
+  description: string;
+}
+
+export interface TerminalLine {
+  prompt?: string;
+  text: string;
+  tone?: 'cmd' | 'info' | 'success' | 'accent' | 'muted';
+}
+
+export interface FeaturedProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  highlights: string[];
+  stack: string[];
+  repoUrl: string;
+  terminalTitle: string;
+  terminalLines: TerminalLine[];
+  terminalStatus: string;
+}
+
+export interface OtherProjectItem {
+  title: string;
+  description: string;
+  stack: string[];
+  repoUrl: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  institution: string;
+  institutionTerm: TermKey;
+  period: string;
+  icon: 'flask' | 'building' | 'briefcase';
+  descriptionParts: Array<string | { term: TermKey; label?: string }>;
+  skills: string[];
+  current?: boolean;
+}
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  institutionTerm: TermKey;
+  location: string;
+  period: string;
+  icon: 'graduation' | 'network';
+  descriptionParts: Array<string | { term: TermKey; label?: string }>;
+  highlights: string[];
+}
+
+export interface TechGlowStyle {
+  accent: string;
+  border: string;
+  bg: string;
+  text: string;
+  shadow: string;
+}
+
+export const CONTACTS = {
+  brand: 'andreluis.dev',
+  fullName: 'André Luís da Silva Souza',
+  githubUrl: 'https://github.com/AndreLuismain',
+  githubHandle: 'github.com/AndreLuismain',
+  linkedinUrl: 'https://www.linkedin.com/in/andr%C3%A9-lu%C3%ADs-main/',
+  linkedinHandle: 'linkedin.com/in/andré-luís-main',
+  email: 'andreluis.souza@usp.br',
+  avatarPath: './avatar.jpg',
+  copyrightYear: 2026,
+} as const;
+
+/**
+ * Mapa de cores oficiais para o efeito especial de glow/blur nos badges de tecnologia.
+ */
+export function getTechGlowStyle(tech: string): TechGlowStyle {
+  const key = tech.toLowerCase();
+
+  if (key.includes('java')) {
+    return {
+      accent: '#F89820',
+      border: 'rgba(248, 152, 32, 0.72)',
+      bg: 'rgba(248, 152, 32, 0.14)',
+      text: '#FDBA74',
+      shadow: '0 0 18px rgba(248, 152, 32, 0.45), inset 0 0 10px rgba(248, 152, 32, 0.16)',
+    };
+  }
+  if (key.includes('spring') || key.includes('webflux') || key.includes('reactor')) {
+    return {
+      accent: '#6DB33F',
+      border: 'rgba(109, 179, 63, 0.72)',
+      bg: 'rgba(109, 179, 63, 0.14)',
+      text: '#A7F3D0',
+      shadow: '0 0 18px rgba(109, 179, 63, 0.45), inset 0 0 10px rgba(109, 179, 63, 0.16)',
+    };
+  }
+  if (key.includes('postgres') || key.includes('jsonb') || key.includes('jpa') || key.includes('flyway') || key.includes('sql')) {
+    return {
+      accent: '#60A5FA',
+      border: 'rgba(96, 165, 250, 0.75)',
+      bg: 'rgba(51, 103, 145, 0.25)',
+      text: '#93C5FD',
+      shadow: '0 0 18px rgba(96, 165, 250, 0.48), inset 0 0 10px rgba(51, 103, 145, 0.22)',
+    };
+  }
+  if (key.includes('docker')) {
+    return {
+      accent: '#2496ED',
+      border: 'rgba(36, 150, 237, 0.75)',
+      bg: 'rgba(36, 150, 237, 0.15)',
+      text: '#7DD3FC',
+      shadow: '0 0 18px rgba(36, 150, 237, 0.48), inset 0 0 10px rgba(36, 150, 237, 0.18)',
+    };
+  }
+  if (key.includes('llm') || key.includes('ia') || key.includes('ai') || key.includes('sha-256')) {
+    return {
+      accent: '#A855F7',
+      border: 'rgba(168, 85, 247, 0.75)',
+      bg: 'rgba(168, 85, 247, 0.15)',
+      text: '#D8B4FE',
+      shadow: '0 0 18px rgba(168, 85, 247, 0.48), inset 0 0 10px rgba(168, 85, 247, 0.18)',
+    };
+  }
+  if (key.includes('c#') || key.includes('unity')) {
+    return {
+      accent: '#9B59B6',
+      border: 'rgba(155, 89, 182, 0.75)',
+      bg: 'rgba(155, 89, 182, 0.16)',
+      text: '#E9D5FF',
+      shadow: '0 0 18px rgba(155, 89, 182, 0.48), inset 0 0 10px rgba(155, 89, 182, 0.18)',
+    };
+  }
+  if (key.includes('assembly') || key === 'c' || key.includes('c11') || key.includes('rest')) {
+    return {
+      accent: '#38BDF8',
+      border: 'rgba(56, 189, 248, 0.75)',
+      bg: 'rgba(56, 189, 248, 0.14)',
+      text: '#BAE6FD',
+      shadow: '0 0 18px rgba(56, 189, 248, 0.48), inset 0 0 10px rgba(56, 189, 248, 0.18)',
+    };
+  }
+  if (key.includes('powershell') || key.includes('active directory') || key.includes('ldap') || key.includes('redes')) {
+    return {
+      accent: '#2563EB',
+      border: 'rgba(37, 99, 235, 0.8)',
+      bg: 'rgba(37, 99, 235, 0.18)',
+      text: '#93C5FD',
+      shadow: '0 0 18px rgba(37, 99, 235, 0.52), inset 0 0 10px rgba(37, 99, 235, 0.2)',
+    };
+  }
+
+  return {
+    accent: '#3B82F6',
+    border: 'rgba(59, 130, 246, 0.7)',
+    bg: 'rgba(59, 130, 246, 0.14)',
+    text: '#BFDBFE',
+    shadow: '0 0 18px rgba(59, 130, 246, 0.45), inset 0 0 10px rgba(59, 130, 246, 0.16)',
+  };
+}
+
+export interface PortfolioTranslation {
+  nav: Record<SectionId, string>;
+  hero: {
+    availability: string;
+    greeting: string;
+    roles: string[];
+    description: string;
+    primaryCta: string;
+    secondaryCta: string;
+    contactCta: string;
+    avatarHint: string;
+    copyEmailLabel: string;
+    copiedLabel: string;
+  };
+  about: {
+    eyebrow: string;
+    title: string;
+    hint: string;
+    stats: { label: string; value: string }[];
+  };
+  terms: Record<TermKey, TermPopupContent>;
+  projects: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    viewGithub: string;
+    details: string;
+    closeModal: string;
+    architectureTitle: string;
+    stackTitle: string;
+    otherTitle: string;
+    otherSubtitle: string;
+    featured: FeaturedProjectItem[];
+    others: OtherProjectItem[];
+  };
+  experience: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: ExperienceItem[];
+  };
+  education: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: EducationItem[];
+  };
+  contact: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    emailLabel: string;
+    copyButton: string;
+    copiedButton: string;
+    location: string;
+    builtWith: string;
+  };
+}
+
+export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
+  pt: {
+    nav: {
+      home: 'Home',
+      sobre: 'Sobre',
+      projetos: 'Projetos',
+      experiencia: 'Experiência',
+      formacao: 'Formação',
+      contato: 'Contato',
+    },
+    hero: {
+      availability: 'Disponível para Estágio / Dev Júnior',
+      greeting: 'Olá, eu sou',
+      roles: [
+        'Estudante da USP (ICMC)',
+        'Desenvolvedor Backend Java',
+        'Engenheiro de Agentes de IA',
+        'Pesquisador FAPESP',
+      ],
+      description:
+        'Construo APIs resilientes em Java 21 & Spring Boot, arquiteturas de dados híbridas em PostgreSQL/JSONB e serviços inteligentes integrados a LLMs.',
+      primaryCta: 'Ver Projetos',
+      secondaryCta: 'GitHub',
+      contactCta: 'Contato',
+      avatarHint: 'Substitua public/avatar.jpg pela sua foto',
+      copyEmailLabel: 'Copiar e-mail',
+      copiedLabel: 'Copiado!',
+    },
+    about: {
+      eyebrow: '01 · Sobre Mim',
+      title: 'Engenharia sólida, pesquisa aplicada e visão prática',
+      hint: 'Passe o mouse ou clique nos termos destacados em azul para ver o contexto',
+      stats: [
+        { label: 'Foco Principal', value: 'Java 21 · Spring Boot · Dados' },
+        { label: 'Pesquisa Científica', value: 'Bolsista FAPESP · ICMC-USP' },
+        { label: 'Base Técnica', value: 'BSI USP + Técnico em Redes' },
+      ],
+    },
+    terms: {
+      FAPESP: {
+        label: 'FAPESP',
+        fullName: 'Fundação de Amparo à Pesquisa do Estado de São Paulo',
+        badge: 'Fomento de Alta Seletividade',
+        description:
+          'Uma das agências de fomento científico mais rigorosas e prestigiadas da América Latina. A bolsa de Iniciação Científica é altamente competitiva, concedida após avaliação criteriosa de mérito acadêmico e relevância técnica do projeto.',
+      },
+      'ICMC-USP': {
+        label: 'ICMC-USP',
+        fullName: 'Instituto de Ciências Matemáticas e de Computação — USP',
+        badge: 'Referência na América Latina',
+        description:
+          'Localizado em São Carlos, o ICMC pertence à Universidade de São Paulo — frequentemente ranqueada como a melhor universidade da América Latina, com ingresso altamente disputado e forte rigor em Computação e Matemática.',
+      },
+      ANEEL: {
+        label: 'ANEEL',
+        fullName: 'Agência Nacional de Energia Elétrica',
+        badge: 'Regulação & Dados Críticos',
+        description:
+          'Órgão regulador do setor elétrico brasileiro. A auditoria de bases como MCSE/MCPSE e BDGD envolve grande volume de dados híbridos (contábeis e geográficos) e regras regulatórias estritas.',
+      },
+      CREA: {
+        label: 'CREA',
+        fullName: 'Conselho Regional de Engenharia e Agronomia',
+        badge: 'Processos Regulatórios & Atendimento',
+        description:
+          'Experiência prática em atendimento ao público, lidando com processos regulatórios, comunicação clara, organização de demandas e relacionamento direto com profissionais e empresas da área técnica.',
+      },
+      Pelegrino: {
+        label: 'Pelegrino',
+        fullName: 'Experiência Profissional — Pelegrino',
+        badge: 'Vivência Operacional & Equipe',
+        description:
+          'Experiência profissional prática voltada para rotina operacional, atendimento de qualidade, organização de processos e trabalho colaborativo em equipe.',
+      },
+      SENAI: {
+        label: 'SENAI',
+        fullName: 'Serviço Nacional de Aprendizagem Industrial',
+        badge: 'Ensino Técnico de Excelência',
+        description:
+          'Referência nacional em ensino técnico industrial e de tecnologia, com forte carga prática em infraestrutura de redes, roteamento/switching, servidores Linux/Windows Server e segurança de perímetro.',
+      },
+    },
+    projects: {
+      eyebrow: '02 · Projetos',
+      title: 'Sistemas & Arquitetura em Destaque',
+      subtitle:
+        'Passe o mouse sobre os badges de tecnologia para destacar o ecossistema de cada projeto.',
+      viewGithub: 'Ver no GitHub',
+      details: 'Detalhes',
+      closeModal: 'Fechar',
+      architectureTitle: 'Decisões de Arquitetura',
+      stackTitle: 'Stack & Tecnologias',
+      otherTitle: 'Outros Projetos & Fundamentos',
+      otherSubtitle: 'Versatilidade em baixo nível, 3D e infraestrutura',
+      featured: [
+        {
+          id: 'ic-aneel-hybrid-database',
+          title: 'Arquitetura de Dados Híbrida — Setor Elétrico (IC FAPESP)',
+          category: 'Pesquisa & Arquitetura de Dados',
+          description:
+            'Banco multimodelo em PostgreSQL 15+ unificando tabelas relacionais contábeis (MCSE/MCPSE) com documentos geográficos BDGD em JSONB com índices GIN para auditoria regulatória da ANEEL.',
+          highlights: [
+            'Modelagem híbrida PostgreSQL 15+: integridade relacional ACID para registros contábeis MCSE/MCPSE combinada a colunas JSONB com índice GIN (jsonb_path_ops) para ativos geográficos da BDGD.',
+            'Pipeline ETL em streaming com Java 21 (Jackson JsonParser) para ingestão eficiente de grandes volumes sem explosão de memória heap.',
+            'API REST em Spring Boot 3 com documentação OpenAPI/Swagger, dashboard web analítico e ambiente reprodutível via Docker Compose.',
+          ],
+          stack: ['Java 21', 'Spring Boot 3', 'PostgreSQL / JSONB', 'Docker'],
+          repoUrl: 'https://github.com/AndreLuismain/ic-aneel-hybrid-database',
+          terminalTitle: 'ic-aneel-etl — postgres-hybrid',
+          terminalLines: [
+            { prompt: '$', text: 'java -jar aneel-etl.jar --source=bdgd.json --stream', tone: 'cmd' },
+            { text: 'INDEX gin_bdgd_attrs ON ativos USING GIN (payload jsonb_path_ops)', tone: 'accent' },
+            { text: '[OK] MCSE/MCPSE + BDGD reconciliados (0 violações ACID)', tone: 'success' },
+          ],
+          terminalStatus: 'PostgreSQL 15+ · GIN Index · Streaming ETL',
+        },
+        {
+          id: 'simulador-transacoes-pix',
+          title: 'Simulador de Transações Pix',
+          category: 'Backend & Sistemas Distribuídos',
+          description:
+            'Motor financeiro em centavos inteiros com prevenção determinística de deadlocks (SELECT FOR UPDATE ordenado por UUID), Append-Only Ledger, Transactional Outbox e idempotência.',
+          highlights: [
+            'Aritmética exata em centavos inteiros (Long) eliminando erros de ponto flutuante em liquidações financeiras.',
+            'Prevenção determinística de deadlocks via ordenação lexicográfica de UUIDs antes de adquirir bloqueios pessimistas (SELECT FOR UPDATE).',
+            'Livro-razão imutável (Append-Only Ledger) de soma zero, padrão Transactional Outbox e deduplicação via cabeçalho Idempotency-Key.',
+          ],
+          stack: ['Java 21', 'Spring Boot 3', 'JPA / Flyway', 'PostgreSQL'],
+          repoUrl: 'https://github.com/AndreLuismain/Java-Projects/tree/main/08-simulador-transacoes-pix',
+          terminalTitle: 'pix-engine — deadlock-free',
+          terminalLines: [
+            { prompt: '$', text: 'POST /api/v1/pix/transfers  Idempotency-Key: 9f4c-82a1', tone: 'cmd' },
+            { text: 'LOCK ORDER: uuid_min -> uuid_max (SELECT FOR UPDATE)', tone: 'accent' },
+            { text: '[201 CREATED] Ledger Δ=0 · Outbox event enqueued', tone: 'success' },
+          ],
+          terminalStatus: 'ACID · Append-Only Ledger · Outbox Pattern',
+        },
+        {
+          id: 'api-gateway-agentes',
+          title: 'API Gateway Reativo de Agentes de IA',
+          category: 'Engenharia de IA & Reatividade',
+          description:
+            'Gateway não-bloqueante em Spring WebFlux com Rate Limiting Token Bucket em memória (HTTP 429 + Retry-After), classificador de complexidade de prompts e X-Correlation-Id.',
+          highlights: [
+            'Arquitetura 100% não-bloqueante com Spring WebFlux e Project Reactor voltada para alta concorrência em chamadas a modelos de linguagem.',
+            'Rate Limiting concorrente em memória baseado no algoritmo Token Bucket retornando HTTP 429 com cabeçalho Retry-After.',
+            'Classificador determinístico de complexidade de prompts (rota FAST vs. ROBUST) e rastreamento distribuído via X-Correlation-Id.',
+          ],
+          stack: ['Java 21', 'Spring WebFlux', 'Project Reactor', 'LLMs'],
+          repoUrl: 'https://github.com/AndreLuismain/Java-Projects/tree/main/09-api-gateway-agentes',
+          terminalTitle: 'ai-gateway — webflux-reactive',
+          terminalLines: [
+            { prompt: '$', text: 'POST /v1/agents/route  X-Correlation-Id: req-7a3e', tone: 'cmd' },
+            { text: 'TOKEN_BUCKET: 18/20 tokens · complexity=ROBUST -> LLM_PRO', tone: 'accent' },
+            { text: '[200 OK] Non-blocking Mono<AgentResponse> in 14ms overhead', tone: 'success' },
+          ],
+          terminalStatus: 'Token Bucket · HTTP 429 · Reactive Netty',
+        },
+        {
+          id: 'agente-documentador-legado',
+          title: 'Agente Documentador de Código Legado',
+          category: 'Agentes de IA & Segurança',
+          description:
+            'Análise estática e geração automática de documentação para código legado (COBOL, Pascal, C, Java) com proteção anti-path traversal, sanitização de segredos e cache SHA-256.',
+          highlights: [
+            'Pipeline seguro para leitura de arquivos legados (COBOL, Pascal, C, Java) com validação canônica contra ataques de path traversal.',
+            'Sanitização automática de credenciais, chaves de API e tokens sensíveis antes do envio de trechos ao provedor de LLM.',
+            'Cache determinístico indexado por hash SHA-256 do conteúdo e versão do prompt, reduzindo latência e custo de inferência.',
+          ],
+          stack: ['Java 21', 'Spring Boot 3', 'SHA-256', 'LLMs'],
+          repoUrl: 'https://github.com/AndreLuismain/Java-Projects/tree/main/10-agente-documentador-legado',
+          terminalTitle: 'legacy-doc-agent — security-first',
+          terminalLines: [
+            { prompt: '$', text: 'POST /api/v1/analyze  file=folha_pagamento.cob', tone: 'cmd' },
+            { text: 'SANITIZER: 0 secrets leaked · path_traversal=BLOCKED', tone: 'accent' },
+            { text: '[CACHE HIT] sha256:8e4f...c91a -> Docs Markdown ready', tone: 'success' },
+          ],
+          terminalStatus: 'Anti-Path Traversal · Secret Redaction · SHA-256',
+        },
+      ],
+      others: [
+        {
+          title: 'Monorepositório Java-Projects (11 projetos)',
+          description:
+            'Inclui motor de recomendação IC, orquestrador de relatórios, analisador de editais anti-SSRF e agendamento com lock pessimista.',
+          stack: ['Java 21', 'Spring Boot 3', 'LLMs'],
+          repoUrl: 'https://github.com/AndreLuismain/Java-Projects',
+        },
+        {
+          title: 'Simulador de Aula do Simões (Assembly 16-bit & C)',
+          description:
+            'Jogo em Assembly para o Processador ICMC-USP com escrita direta em memória de vídeo e simulador de CPU/ULA em C.',
+          stack: ['Assembly', 'C'],
+          repoUrl: 'https://github.com/AndreLuismain/Simulador-de-Aula-do-Simoes',
+        },
+        {
+          title: 'EICerrado (Unity 6 & C#)',
+          description:
+            'Jogo educacional 3D sobre o bioma Cerrado com IA via NavMesh, avaliação fotográfica por Raycasting/Frustum e arquitetura em 13 namespaces.',
+          stack: ['C#', 'Unity 6'],
+          repoUrl: 'https://github.com/AndreLuismain/JogoCerrado',
+        },
+        {
+          title: 'Automação Active Directory (PowerShell & Java LDAP)',
+          description:
+            'Provisionamento em lote de OUs/usuários, endurecimento via GPO e módulo de consulta LDAP/JNDI em Java.',
+          stack: ['PowerShell', 'Active Directory', 'Java 21'],
+          repoUrl: 'https://github.com/AndreLuismain/senai-security-active-directory',
+        },
+      ],
+    },
+    experience: {
+      eyebrow: '03 · Experiência',
+      title: 'Pesquisa & Trajetória Profissional',
+      subtitle:
+        'Vivência em pesquisa científica financiada, atendimento técnico regulatório e rotina operacional.',
+      items: [
+        {
+          id: 'ic-fapesp',
+          role: 'Pesquisador de Iniciação Científica (Bolsista FAPESP)',
+          institution: 'ICMC-USP',
+          institutionTerm: 'ICMC-USP',
+          period: '2026 – Atual',
+          icon: 'flask',
+          current: true,
+          descriptionParts: [
+            'Pesquisa financiada pela ',
+            { term: 'FAPESP' },
+            ' sobre arquitetura de dados híbrida (PostgreSQL + JSONB/GIN) e pipeline ETL em Java 21 para integração e auditoria regulatória da ',
+            { term: 'ANEEL' },
+            ', sob orientação do Prof. Dr. Danilo Hernane Spatti.',
+          ],
+          skills: ['Java 21', 'PostgreSQL / JSONB', 'Spring Boot 3', 'Docker'],
+        },
+        {
+          id: 'crea',
+          role: 'Atendimento ao Público',
+          institution: 'CREA',
+          institutionTerm: 'CREA',
+          period: '[INSERIR PERÍODO DO LINKEDIN]',
+          icon: 'building',
+          descriptionParts: [
+            'Atendimento presencial e remoto a profissionais e empresas junto ao ',
+            { term: 'CREA' },
+            ', orientando sobre processos regulatórios, organizando demandas e assegurando comunicação clara e resolutiva.',
+          ],
+          skills: ['Atendimento Técnico', 'Processos Regulatórios', 'Comunicação'],
+        },
+        {
+          id: 'pelegrino',
+          role: '[INSERIR CARGO DO LINKEDIN]',
+          institution: 'Pelegrino',
+          institutionTerm: 'Pelegrino',
+          period: '[INSERIR PERÍODO DO LINKEDIN]',
+          icon: 'briefcase',
+          descriptionParts: [
+            '[INSERIR BREVE DESCRIÇÃO DAS ATIVIDADES DO LINKEDIN] — Atuação na ',
+            { term: 'Pelegrino' },
+            ' com foco em rotina operacional, atendimento e trabalho em equipe.',
+          ],
+          skills: ['Rotina Operacional', 'Trabalho em Equipe', 'Atendimento'],
+        },
+      ],
+    },
+    education: {
+      eyebrow: '04 · Formação',
+      title: 'Formação Acadêmica & Técnica',
+      subtitle:
+        'Combinação de base teórica forte em Computação na USP com formação técnica prática em Redes.',
+      items: [
+        {
+          id: 'bsi-usp',
+          degree: 'Bacharelado em Sistemas de Informação (BSI)',
+          institution: 'ICMC-USP (São Carlos)',
+          institutionTerm: 'ICMC-USP',
+          location: 'São Carlos, SP',
+          period: '2025 – 2029',
+          icon: 'graduation',
+          descriptionParts: [
+            'Graduação em andamento no ',
+            { term: 'ICMC-USP' },
+            ', com foco em Engenharia de Software, Bancos de Dados, Algoritmos, Estruturas de Dados e Sistemas Distribuídos, atuando também em Iniciação Científica pela ',
+            { term: 'FAPESP' },
+            '.',
+          ],
+          highlights: ['Java 21', 'PostgreSQL', 'C', 'Assembly'],
+        },
+        {
+          id: 'senai-redes',
+          degree: 'Técnico em Redes de Computadores',
+          institution: 'SENAI (Varginha-MG)',
+          institutionTerm: 'SENAI',
+          location: 'Varginha, MG',
+          period: 'Concluído',
+          icon: 'network',
+          descriptionParts: [
+            'Formação técnica concluída no ',
+            { term: 'SENAI' },
+            ', cobrindo infraestrutura física e lógica de redes, roteamento/switching, servidores Linux e Windows Server, Active Directory e segurança de perímetro.',
+          ],
+          highlights: ['Active Directory', 'PowerShell', 'Docker', 'Redes'],
+        },
+      ],
+    },
+    contact: {
+      eyebrow: '05 · Contato',
+      title: 'Vamos construir algo robusto juntos?',
+      subtitle:
+        'Aberto a oportunidades de Estágio e Desenvolvedor Júnior em Engenharia Backend (Java), Arquitetura de Dados e Agentes de IA.',
+      emailLabel: 'E-mail',
+      copyButton: 'Copiar',
+      copiedButton: 'Copiado!',
+      location: 'São Carlos, SP · ICMC-USP',
+      builtWith: 'React · TypeScript · Tailwind · Framer Motion',
+    },
+  },
+  en: {
+    nav: {
+      home: 'Home',
+      sobre: 'About',
+      projetos: 'Projects',
+      experiencia: 'Experience',
+      formacao: 'Education',
+      contato: 'Contact',
+    },
+    hero: {
+      availability: 'Open to Internships / Junior Backend Roles',
+      greeting: "Hello World, I'm",
+      roles: [
+        'USP Student (ICMC)',
+        'Java Backend Developer',
+        'AI Agents Developer',
+        'FAPESP Researcher',
+      ],
+      description:
+        'I build resilient Java 21 & Spring Boot APIs, hybrid PostgreSQL/JSONB data architectures, and production-minded services integrated with LLMs.',
+      primaryCta: 'View Projects',
+      secondaryCta: 'GitHub',
+      contactCta: 'Contact',
+      avatarHint: 'Drop your photo at public/avatar.jpg',
+      copyEmailLabel: 'Copy email',
+      copiedLabel: 'Copied!',
+    },
+    about: {
+      eyebrow: '01 · About Me',
+      title: 'Solid engineering, applied research, and practical execution',
+      hint: 'Hover or click the blue highlighted terms to explore context & selectivity',
+      stats: [
+        { label: 'Core Focus', value: 'Java 21 · Spring Boot · Data' },
+        { label: 'Scientific Research', value: 'FAPESP Fellow · ICMC-USP' },
+        { label: 'Technical Foundation', value: 'B.S. USP + Network Tech' },
+      ],
+    },
+    terms: {
+      FAPESP: {
+        label: 'FAPESP',
+        fullName: 'São Paulo Research Foundation',
+        badge: 'Highly Selective Research Grant',
+        description:
+          'One of the most rigorous and prestigious scientific funding agencies in Latin America. Its Undergraduate Research fellowship is highly competitive, awarded after strict peer review of academic merit and technical impact.',
+      },
+      'ICMC-USP': {
+        label: 'ICMC-USP',
+        fullName: 'Institute of Mathematical and Computer Sciences — USP',
+        badge: 'Top University in Latin America',
+        description:
+          'Based in São Carlos, ICMC is part of the University of São Paulo — consistently ranked #1 in Latin America, featuring highly competitive admission and deep rigor in Computer Science and Mathematics.',
+      },
+      ANEEL: {
+        label: 'ANEEL',
+        fullName: 'Brazilian Electricity Regulatory Agency',
+        badge: 'Critical Regulatory Data',
+        description:
+          'The federal regulator of Brazil’s power sector. Auditing datasets such as MCSE/MCPSE and BDGD involves high-volume hybrid relational/geospatial data under strict regulatory compliance.',
+      },
+      CREA: {
+        label: 'CREA',
+        fullName: 'Regional Council of Engineering and Agronomy',
+        badge: 'Regulatory Operations & Support',
+        description:
+          'Hands-on public service experience handling regulatory workflows, clear technical communication, fast request resolution, and direct support for engineering professionals and companies.',
+      },
+      Pelegrino: {
+        label: 'Pelegrino',
+        fullName: 'Professional Experience — Pelegrino',
+        badge: 'Operations & Teamwork',
+        description:
+          'Practical professional experience centered on day-to-day operations, customer service, workflow organization, and collaborative teamwork.',
+      },
+      SENAI: {
+        label: 'SENAI',
+        fullName: 'National Service for Industrial Training',
+        badge: 'Premier Technical Education',
+        description:
+          'Brazil’s leading technical education institution, known for intensive hands-on training in computer networks, routing/switching, Linux & Windows Server administration, and perimeter security.',
+      },
+    },
+    projects: {
+      eyebrow: '02 · Projects',
+      title: 'Featured Systems & Architecture',
+      subtitle:
+        'Hover over each technology badge to illuminate the stack behind each system.',
+      viewGithub: 'View on GitHub',
+      details: 'Details',
+      closeModal: 'Close',
+      architectureTitle: 'Architectural Decisions',
+      stackTitle: 'Stack & Technologies',
+      otherTitle: 'Other Projects & CS Fundamentals',
+      otherSubtitle: 'Low-level systems, 3D engineering, and infrastructure',
+      featured: [
+        {
+          id: 'ic-aneel-hybrid-database',
+          title: 'Hybrid Data Architecture — Power Sector (FAPESP Research)',
+          category: 'Research & Data Architecture',
+          description:
+            'Multi-model PostgreSQL 15+ database unifying relational accounting tables (MCSE/MCPSE) with semi-structured BDGD geospatial JSONB documents indexed via GIN for ANEEL compliance auditing.',
+          highlights: [
+            'Hybrid PostgreSQL 15+ modeling: strict relational ACID integrity for MCSE/MCPSE accounting paired with GIN-indexed JSONB (jsonb_path_ops) for semi-structured BDGD grid assets.',
+            'Streaming Java 21 ETL pipeline (Jackson JsonParser) designed for memory-bounded ingestion of large regulatory datasets.',
+            'Spring Boot 3 REST API with OpenAPI/Swagger documentation, interactive analytical dashboard, and reproducible Docker Compose setup.',
+          ],
+          stack: ['Java 21', 'Spring Boot 3', 'PostgreSQL / JSONB', 'Docker'],
+          repoUrl: 'https://github.com/AndreLuismain/ic-aneel-hybrid-database',
+          terminalTitle: 'ic-aneel-etl — postgres-hybrid',
+          terminalLines: [
+            { prompt: '$', text: 'java -jar aneel-etl.jar --source=bdgd.json --stream', tone: 'cmd' },
+            { text: 'INDEX gin_bdgd_attrs ON assets USING GIN (payload jsonb_path_ops)', tone: 'accent' },
+            { text: '[OK] MCSE/MCPSE + BDGD reconciled (0 ACID violations)', tone: 'success' },
+          ],
+          terminalStatus: 'PostgreSQL 15+ · GIN Index · Streaming ETL',
+        },
+        {
+          id: 'simulador-transacoes-pix',
+          title: 'Pix Instant Payment Simulator',
+          category: 'Backend & Distributed Systems',
+          description:
+            'Integer-cents financial transfer engine with deterministic deadlock prevention (UUID-ordered SELECT FOR UPDATE), Append-Only Ledger, Transactional Outbox, and Idempotency-Key.',
+          highlights: [
+            'Exact integer-cent arithmetic (Long) eliminating floating-point rounding anomalies across monetary transfers.',
+            'Deterministic deadlock prevention via lexicographical UUID sorting prior to pessimistic row locking (SELECT FOR UPDATE).',
+            'Zero-sum immutable Append-Only Ledger, Transactional Outbox for fraud events, and idempotent retries via Idempotency-Key.',
+          ],
+          stack: ['Java 21', 'Spring Boot 3', 'JPA / Flyway', 'PostgreSQL'],
+          repoUrl: 'https://github.com/AndreLuismain/Java-Projects/tree/main/08-simulador-transacoes-pix',
+          terminalTitle: 'pix-engine — deadlock-free',
+          terminalLines: [
+            { prompt: '$', text: 'POST /api/v1/pix/transfers  Idempotency-Key: 9f4c-82a1', tone: 'cmd' },
+            { text: 'LOCK ORDER: uuid_min -> uuid_max (SELECT FOR UPDATE)', tone: 'accent' },
+            { text: '[201 CREATED] Ledger Δ=0 · Outbox event enqueued', tone: 'success' },
+          ],
+          terminalStatus: 'ACID · Append-Only Ledger · Outbox Pattern',
+        },
+        {
+          id: 'api-gateway-agentes',
+          title: 'Reactive AI Agents API Gateway',
+          category: 'AI Engineering & Reactive Systems',
+          description:
+            'Non-blocking Spring WebFlux gateway featuring in-memory Token Bucket rate limiting (HTTP 429 + Retry-After), deterministic prompt complexity routing (FAST vs. ROBUST), and X-Correlation-Id.',
+          highlights: [
+            'Fully non-blocking reactive stack built on Spring WebFlux and Project Reactor for concurrent LLM orchestration.',
+            'Lock-free in-memory Token Bucket rate limiter returning RFC-compliant HTTP 429 responses with Retry-After headers.',
+            'Deterministic prompt complexity classifier (FAST vs. ROBUST tier routing) with end-to-end X-Correlation-Id propagation.',
+          ],
+          stack: ['Java 21', 'Spring WebFlux', 'Project Reactor', 'LLMs'],
+          repoUrl: 'https://github.com/AndreLuismain/Java-Projects/tree/main/09-api-gateway-agentes',
+          terminalTitle: 'ai-gateway — webflux-reactive',
+          terminalLines: [
+            { prompt: '$', text: 'POST /v1/agents/route  X-Correlation-Id: req-7a3e', tone: 'cmd' },
+            { text: 'TOKEN_BUCKET: 18/20 tokens · complexity=ROBUST -> LLM_PRO', tone: 'accent' },
+            { text: '[200 OK] Non-blocking Mono<AgentResponse> in 14ms overhead', tone: 'success' },
+          ],
+          terminalStatus: 'Token Bucket · HTTP 429 · Reactive Netty',
+        },
+        {
+          id: 'agente-documentador-legado',
+          title: 'Legacy Code Documentation Agent',
+          category: 'AI Agents & Security',
+          description:
+            'Static analysis and automated technical documentation service for legacy codebases (COBOL, Pascal, C, Java) with path traversal defense, credential redaction, and SHA-256 inference caching.',
+          highlights: [
+            'Hardened ingestion pipeline for legacy code (COBOL, Pascal, C, Java) with canonical path validation against path traversal.',
+            'Automated credential and secret sanitization before any source snippet leaves the boundary to an external LLM.',
+            'Deterministic SHA-256 content + prompt-version cache minimizing redundant inference latency and API cost.',
+          ],
+          stack: ['Java 21', 'Spring Boot 3', 'SHA-256', 'LLMs'],
+          repoUrl: 'https://github.com/AndreLuismain/Java-Projects/tree/main/10-agente-documentador-legado',
+          terminalTitle: 'legacy-doc-agent — security-first',
+          terminalLines: [
+            { prompt: '$', text: 'POST /api/v1/analyze  file=payroll_legacy.cob', tone: 'cmd' },
+            { text: 'SANITIZER: 0 secrets leaked · path_traversal=BLOCKED', tone: 'accent' },
+            { text: '[CACHE HIT] sha256:8e4f...c91a -> Markdown docs ready', tone: 'success' },
+          ],
+          terminalStatus: 'Anti-Path Traversal · Secret Redaction · SHA-256',
+        },
+      ],
+      others: [
+        {
+          title: 'Java-Projects Monorepo (11 projects)',
+          description:
+            'Includes research recommendation engine, report orchestrator, anti-SSRF call-for-proposals analyzer, and pessimistic-lock room scheduler.',
+          stack: ['Java 21', 'Spring Boot 3', 'LLMs'],
+          repoUrl: 'https://github.com/AndreLuismain/Java-Projects',
+        },
+        {
+          title: 'Simulador de Aula do Simões (16-bit Assembly & C)',
+          description:
+            '16-bit Assembly game built for the ICMC-USP custom processor with direct video-memory rendering and a C CPU/ALU emulator.',
+          stack: ['Assembly', 'C'],
+          repoUrl: 'https://github.com/AndreLuismain/Simulador-de-Aula-do-Simoes',
+        },
+        {
+          title: 'EICerrado (Unity 6 & C#)',
+          description:
+            '3D educational game about the Brazilian Cerrado biome with NavMesh wildlife AI, Raycasting/Frustum photography scoring, and 13 decoupled namespaces.',
+          stack: ['C#', 'Unity 6'],
+          repoUrl: 'https://github.com/AndreLuismain/JogoCerrado',
+        },
+        {
+          title: 'Active Directory Automation (PowerShell & Java LDAP)',
+          description:
+            'Bulk OU/user provisioning via CSV, GPO security hardening, and a Java LDAP/JNDI directory query module.',
+          stack: ['PowerShell', 'Active Directory', 'Java 21'],
+          repoUrl: 'https://github.com/AndreLuismain/senai-security-active-directory',
+        },
+      ],
+    },
+    experience: {
+      eyebrow: '03 · Experience',
+      title: 'Research & Professional Experience',
+      subtitle:
+        'Hands-on track record spanning funded scientific research, regulatory public support, and operations.',
+      items: [
+        {
+          id: 'ic-fapesp',
+          role: 'Undergraduate Research Fellow (FAPESP)',
+          institution: 'ICMC-USP',
+          institutionTerm: 'ICMC-USP',
+          period: '2026 – Present',
+          icon: 'flask',
+          current: true,
+          descriptionParts: [
+            'Research funded by ',
+            { term: 'FAPESP' },
+            ' on hybrid data architecture (PostgreSQL + JSONB/GIN) and streaming Java 21 ETL for ',
+            { term: 'ANEEL' },
+            ' regulatory auditing, advised by Prof. Dr. Danilo Hernane Spatti.',
+          ],
+          skills: ['Java 21', 'PostgreSQL / JSONB', 'Spring Boot 3', 'Docker'],
+        },
+        {
+          id: 'crea',
+          role: 'Public Service & Support',
+          institution: 'CREA',
+          institutionTerm: 'CREA',
+          period: '[INSERIR PERÍODO DO LINKEDIN]',
+          icon: 'building',
+          descriptionParts: [
+            'In-person and remote support for engineering professionals and companies at ',
+            { term: 'CREA' },
+            ', providing guidance on regulatory processes, organizing requests, and ensuring clear communication.',
+          ],
+          skills: ['Technical Support', 'Regulatory Processes', 'Communication'],
+        },
+        {
+          id: 'pelegrino',
+          role: '[INSERIR CARGO DO LINKEDIN]',
+          institution: 'Pelegrino',
+          institutionTerm: 'Pelegrino',
+          period: '[INSERIR PERÍODO DO LINKEDIN]',
+          icon: 'briefcase',
+          descriptionParts: [
+            '[INSERIR BREVE DESCRIÇÃO DAS ATIVIDADES DO LINKEDIN] — Experience at ',
+            { term: 'Pelegrino' },
+            ' focused on daily operations, customer service, and collaborative teamwork.',
+          ],
+          skills: ['Operations', 'Teamwork', 'Customer Service'],
+        },
+      ],
+    },
+    education: {
+      eyebrow: '04 · Education',
+      title: 'Academic & Technical Background',
+      subtitle:
+        'Pairing rigorous Computer Science & Information Systems training at USP with hands-on networking fundamentals.',
+      items: [
+        {
+          id: 'bsi-usp',
+          degree: 'B.S. in Information Systems (BSI)',
+          institution: 'ICMC-USP (São Carlos)',
+          institutionTerm: 'ICMC-USP',
+          location: 'São Carlos, SP · Brazil',
+          period: '2025 – 2029',
+          icon: 'graduation',
+          descriptionParts: [
+            'Undergraduate degree in progress at ',
+            { term: 'ICMC-USP' },
+            ', focusing on Software Engineering, Databases, Algorithms, Data Structures, and Distributed Systems, alongside ',
+            { term: 'FAPESP' },
+            '-funded scientific research.',
+          ],
+          highlights: ['Java 21', 'PostgreSQL', 'C', 'Assembly'],
+        },
+        {
+          id: 'senai-redes',
+          degree: 'Technical Degree in Computer Networks',
+          institution: 'SENAI (Varginha-MG)',
+          institutionTerm: 'SENAI',
+          location: 'Varginha, MG · Brazil',
+          period: 'Completed',
+          icon: 'network',
+          descriptionParts: [
+            'Completed technical program at ',
+            { term: 'SENAI' },
+            ', covering physical and logical network infrastructure, routing/switching, Linux & Windows Server administration, Active Directory, and perimeter security.',
+          ],
+          highlights: ['Active Directory', 'PowerShell', 'Docker', 'Networking'],
+        },
+      ],
+    },
+    contact: {
+      eyebrow: '05 · Contact',
+      title: "Let's build resilient systems together.",
+      subtitle:
+        'Open to Internship and Junior Software Engineer opportunities in Backend (Java), Data Architecture, and AI Agents.',
+      emailLabel: 'Email',
+      copyButton: 'Copy',
+      copiedButton: 'Copied!',
+      location: 'São Carlos, SP · ICMC-USP',
+      builtWith: 'React · TypeScript · Tailwind · Framer Motion',
+    },
+  },
+};

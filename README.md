@@ -1,14 +1,14 @@
 # andreluis.dev — Portfólio Pessoal
 
-Site de portfólio pessoal de **André Luís da Silva Souza**, projetado com estética minimalista (*Clean Dev / Minimalist Engineering*) voltada para escaneabilidade técnica em Engenharia Backend (Java 21 & Spring Boot), Arquitetura de Dados (PostgreSQL / JSONB) e Agentes de IA.
+Portfólio pessoal de **André Luís da Silva Souza** com estética espacial escura em azul elétrico/índigo/ciano (`#050814`–`#070B19`), rastro interativo do cursor em `<canvas>`, suporte bilíngue completo (**PT | EN**), barra de navegação flutuante inferior (*Floating Bottom Dock*), popups explicativos interativos e animações em **Framer Motion**.
 
 ## Stack
 
 - **React 19** + **TypeScript**
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
-- **Vite 6**
-- **Lucide React** (ícones vetoriais)
-- Tipografia: **Inter** (leitura) e **JetBrains Mono** (metadados técnicos e tags de stack)
+- **Framer Motion** (transições de seção, `layoutId` no dock e seletor de idioma, `whileTap` e modais)
+- **Vite 6** + **Lucide React**
+- Tipografia: **Plus Jakarta Sans** e **JetBrains Mono**
 
 ## Estrutura do Projeto
 
@@ -16,21 +16,24 @@ Site de portfólio pessoal de **André Luís da Silva Souza**, projetado com est
 portfolio/
 ├── index.html
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── avatar.jpg                 # Opcional: adicione sua foto aqui para substituir o monograma AL
 ├── src/
 │   ├── data/
-│   │   └── portfolio.ts          # Fonte única de dados (projetos, pesquisa, stack, timeline e contato)
+│   │   └── i18n.ts                # Dicionário PT/EN, popups explicativos, projetos, experiências, formação, contatos e cores de glow
 │   ├── components/
-│   │   ├── Navbar.tsx            # Navegação fixa minimalista com rastreamento de seção ativa
-│   │   ├── Hero.tsx              # Apresentação principal, disponibilidade e CTAs
-│   │   ├── FeaturedProjects.tsx  # Grid 2x2 de projetos em destaque
-│   │   ├── OtherProjects.tsx     # Lista compacta de outros projetos e fundamentos
-│   │   ├── ResearchSection.tsx   # Resumo técnico da Iniciação Científica (IC FAPESP)
-│   │   ├── StackSection.tsx      # Stack organizada em 3 colunas monocromáticas
-│   │   ├── TimelineSection.tsx   # Linha do tempo vertical acadêmica e de pesquisa
-│   │   ├── ContactFooter.tsx     # Links de contato, cópia rápida de e-mail e rodapé
-│   │   ├── Reveal.tsx            # Animações sutis de entrada com respeito a prefers-reduced-motion
-│   │   └── Icons.tsx             # Ícones SVG customizados (GitHub e LinkedIn)
+│   │   ├── MouseTrailCanvas.tsx   # Efeito fluido de rastro luminoso azul do mouse a 60fps
+│   │   ├── TopBar.tsx             # Marca andreluis.dev e alternador animado PT | EN
+│   │   ├── FloatingDock.tsx       # Barra flutuante inferior com scroll spy e indicador deslizante
+│   │   ├── Hero.tsx               # Layout 2 colunas com Typewriter dinâmico, CTAs, sociais e moldura de avatar
+│   │   ├── AboutSection.tsx       # Sobre Mim com termos clicáveis/hover interativos
+│   │   ├── InteractiveTerm.tsx    # Popover flutuante em glassmorphism (FAPESP, ICMC-USP, ANEEL, CREA, Pelegrino, SENAI)
+│   │   ├── ProjectsSection.tsx    # Cards com mini terminal mockup, badges com glow colorido e modal de detalhes
+│   │   ├── TechBadge.tsx          # Badge de tecnologia que acende na cor oficial no hover
+│   │   ├── ExperienceSection.tsx  # Cards estruturados de pesquisa e experiência profissional
+│   │   ├── EducationSection.tsx   # Cards estruturados de formação acadêmica e técnica
+│   │   ├── ContactSection.tsx     # Contatos reais e botão animado de copiar e-mail
+│   │   └── Icons.tsx              # Ícones vetoriais (GitHub e LinkedIn)
 │   ├── App.tsx
 │   ├── main.tsx
 │   └── index.css
@@ -38,9 +41,10 @@ portfolio/
 └── vite.config.ts
 ```
 
-## Como Atualizar o Conteúdo
+## Personalização Rápida
 
-Todo o texto, projetos, tecnologias, linha do tempo e links de contato ficam centralizados em `src/data/portfolio.ts`. O tema visual segue a paleta oficial **Tokyo Night** (`#1A1B26`, `#24283B`, `#16161E`, `#C0CAF5`, `#A9B1D6`, `#565F89`, `#7AA2F7`, `#BB9AF7`, `#7DCFFF`, `#9ECE6A`).
+1. **Foto de perfil:** salve sua imagem em `public/avatar.jpg`. A moldura circular da Hero Section carrega o arquivo automaticamente.
+2. **Dados de experiência (CREA / Pelegrino) e conteúdo PT/EN:** edite `src/data/i18n.ts`.
 
 ## Execução Local
 
@@ -49,13 +53,9 @@ npm install
 npm run dev
 ```
 
-Para gerar o build de produção em `dist/`:
+Build de produção:
 
 ```bash
 npm run build
 npm run preview
 ```
-
-## Deploy
-
-O projeto está configurado com `base: './'` no `vite.config.ts`, permitindo publicação direta tanto na **Vercel** / **Netlify** (com domínio próprio) quanto no **GitHub Pages**.
