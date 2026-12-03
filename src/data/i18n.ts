@@ -12,8 +12,8 @@ export type TermKey =
   | 'FAPESP'
   | 'ICMC-USP'
   | 'ANEEL'
-  | 'CREA'
-  | 'Pelegrino'
+  | 'CREAS'
+  | 'Pellegrino'
   | 'SENAI';
 
 export interface TermPopupContent {
@@ -21,6 +21,12 @@ export interface TermPopupContent {
   fullName: string;
   badge: string;
   description: string;
+}
+
+export interface HeroStatItem {
+  value: string;
+  label: string;
+  icon: 'code' | 'layers' | 'network' | 'database';
 }
 
 export interface TerminalLine {
@@ -55,7 +61,7 @@ export interface ExperienceItem {
   institution: string;
   institutionTerm: TermKey;
   period: string;
-  icon: 'flask' | 'building' | 'briefcase';
+  icon: 'flask' | 'briefcase' | 'building';
   descriptionParts: Array<string | { term: TermKey; label?: string }>;
   skills: string[];
   current?: boolean;
@@ -83,6 +89,7 @@ export interface TechGlowStyle {
 
 export const CONTACTS = {
   brand: 'andreluis.dev',
+  shortName: 'André Luís',
   fullName: 'André Luís da Silva Souza',
   githubUrl: 'https://github.com/AndreLuismain',
   githubHandle: 'github.com/AndreLuismain',
@@ -94,7 +101,8 @@ export const CONTACTS = {
 } as const;
 
 /**
- * Mapa de cores oficiais para o efeito especial de glow/blur nos badges de tecnologia.
+ * Cores oficiais para o efeito de glow/blur nos badges de tecnologia no hover.
+ * Para tags gerais (competências não-tecnológicas), usa destaque areia/dourado.
  */
 export function getTechGlowStyle(tech: string): TechGlowStyle {
   const key = tech.toLowerCase();
@@ -102,7 +110,7 @@ export function getTechGlowStyle(tech: string): TechGlowStyle {
   if (key.includes('java')) {
     return {
       accent: '#F89820',
-      border: 'rgba(248, 152, 32, 0.72)',
+      border: 'rgba(248, 152, 32, 0.75)',
       bg: 'rgba(248, 152, 32, 0.14)',
       text: '#FDBA74',
       shadow: '0 0 18px rgba(248, 152, 32, 0.45), inset 0 0 10px rgba(248, 152, 32, 0.16)',
@@ -111,7 +119,7 @@ export function getTechGlowStyle(tech: string): TechGlowStyle {
   if (key.includes('spring') || key.includes('webflux') || key.includes('reactor')) {
     return {
       accent: '#6DB33F',
-      border: 'rgba(109, 179, 63, 0.72)',
+      border: 'rgba(109, 179, 63, 0.75)',
       bg: 'rgba(109, 179, 63, 0.14)',
       text: '#A7F3D0',
       shadow: '0 0 18px rgba(109, 179, 63, 0.45), inset 0 0 10px rgba(109, 179, 63, 0.16)',
@@ -162,7 +170,7 @@ export function getTechGlowStyle(tech: string): TechGlowStyle {
       shadow: '0 0 18px rgba(56, 189, 248, 0.48), inset 0 0 10px rgba(56, 189, 248, 0.18)',
     };
   }
-  if (key.includes('powershell') || key.includes('active directory') || key.includes('ldap') || key.includes('redes')) {
+  if (key.includes('powershell') || key.includes('active directory') || key.includes('ldap') || key.includes('redes') || key.includes('network')) {
     return {
       accent: '#2563EB',
       border: 'rgba(37, 99, 235, 0.8)',
@@ -172,17 +180,37 @@ export function getTechGlowStyle(tech: string): TechGlowStyle {
     };
   }
 
+  // Soft sand & gold glow for general / soft-skill badges
   return {
-    accent: '#3B82F6',
-    border: 'rgba(59, 130, 246, 0.7)',
-    bg: 'rgba(59, 130, 246, 0.14)',
-    text: '#BFDBFE',
-    shadow: '0 0 18px rgba(59, 130, 246, 0.45), inset 0 0 10px rgba(59, 130, 246, 0.16)',
+    accent: '#D6B98C',
+    border: 'rgba(214, 185, 140, 0.65)',
+    bg: 'rgba(214, 185, 140, 0.14)',
+    text: '#F2DFB6',
+    shadow: '0 0 16px rgba(214, 185, 140, 0.35), inset 0 0 8px rgba(214, 185, 140, 0.14)',
   };
 }
 
 export interface PortfolioTranslation {
   nav: Record<SectionId, string>;
+  sidebar: {
+    subtitle: string;
+    socialsLabel: string;
+    viewResume: string;
+    collapse: string;
+    expand: string;
+  };
+  resumeModal: {
+    title: string;
+    subtitle: string;
+    summaryTitle: string;
+    summary: string;
+    experienceTitle: string;
+    educationTitle: string;
+    stackTitle: string;
+    stackItems: string[];
+    printButton: string;
+    closeButton: string;
+  };
   hero: {
     availability: string;
     greeting: string;
@@ -190,10 +218,10 @@ export interface PortfolioTranslation {
     description: string;
     primaryCta: string;
     secondaryCta: string;
-    contactCta: string;
-    avatarHint: string;
+    resumeCta: string;
     copyEmailLabel: string;
     copiedLabel: string;
+    stats: HeroStatItem[];
   };
   about: {
     eyebrow: string;
@@ -230,7 +258,7 @@ export interface PortfolioTranslation {
   };
   contact: {
     eyebrow: string;
-    title: string;
+    phrases: string[];
     subtitle: string;
     emailLabel: string;
     copyButton: string;
@@ -250,6 +278,35 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       formacao: 'Formação',
       contato: 'Contato',
     },
+    sidebar: {
+      subtitle: 'Backend & IA Dev',
+      socialsLabel: 'SOCIALS',
+      viewResume: 'Ver Currículo',
+      collapse: 'Recolher',
+      expand: 'Expandir',
+    },
+    resumeModal: {
+      title: 'Currículo Resumido',
+      subtitle: 'Engenharia Backend (Java 21) · Arquitetura de Dados · Agentes de IA',
+      summaryTitle: 'Perfil',
+      summary:
+        'Graduando em Sistemas de Informação no ICMC-USP (São Carlos), pesquisador de Iniciação Científica (Bolsista FAPESP) em bancos de dados híbridos para auditoria regulatória da ANEEL e Técnico em Redes de Computadores pelo SENAI.',
+      experienceTitle: 'Experiência & Pesquisa',
+      educationTitle: 'Formação',
+      stackTitle: 'Principais Tecnologias',
+      stackItems: [
+        'Java 21',
+        'Spring Boot 3',
+        'Spring WebFlux',
+        'PostgreSQL / JSONB',
+        'Docker',
+        'LLMs',
+        'PowerShell',
+        'C',
+      ],
+      printButton: 'Imprimir / Salvar PDF',
+      closeButton: 'Fechar',
+    },
     hero: {
       availability: 'Disponível para Estágio / Dev Júnior',
       greeting: 'Olá, eu sou',
@@ -263,15 +320,20 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
         'Construo APIs resilientes em Java 21 & Spring Boot, arquiteturas de dados híbridas em PostgreSQL/JSONB e serviços inteligentes integrados a LLMs.',
       primaryCta: 'Ver Projetos',
       secondaryCta: 'GitHub',
-      contactCta: 'Contato',
-      avatarHint: 'Substitua public/avatar.jpg pela sua foto',
+      resumeCta: 'Ver Currículo',
       copyEmailLabel: 'Copiar e-mail',
       copiedLabel: 'Copiado!',
+      stats: [
+        { value: '4+ Anos', label: 'Desenvolvedor de Software', icon: 'code' },
+        { value: '15+ Projetos', label: 'APIs Java, IA & Sistemas', icon: 'layers' },
+        { value: 'Técnico em Redes', label: 'Formado pelo SENAI', icon: 'network' },
+        { value: 'Pesquisador de Dados', label: 'Bolsista FAPESP · ICMC-USP', icon: 'database' },
+      ],
     },
     about: {
       eyebrow: '01 · Sobre Mim',
-      title: 'Engenharia sólida, pesquisa aplicada e visão prática',
-      hint: 'Passe o mouse ou clique nos termos destacados em azul para ver o contexto',
+      title: 'Engenharia sólida, pesquisa aplicada e vivência prática',
+      hint: 'Passe o mouse ou clique nos termos destacados em dourado para ver o contexto',
       stats: [
         { label: 'Foco Principal', value: 'Java 21 · Spring Boot · Dados' },
         { label: 'Pesquisa Científica', value: 'Bolsista FAPESP · ICMC-USP' },
@@ -300,19 +362,19 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
         description:
           'Órgão regulador do setor elétrico brasileiro. A auditoria de bases como MCSE/MCPSE e BDGD envolve grande volume de dados híbridos (contábeis e geográficos) e regras regulatórias estritas.',
       },
-      CREA: {
-        label: 'CREA',
-        fullName: 'Conselho Regional de Engenharia e Agronomia',
-        badge: 'Processos Regulatórios & Atendimento',
+      Pellegrino: {
+        label: 'Pellegrino',
+        fullName: 'Pellegrino Autopeças e Motopeças',
+        badge: 'Vivência Corporativa Nacional',
         description:
-          'Experiência prática em atendimento ao público, lidando com processos regulatórios, comunicação clara, organização de demandas e relacionamento direto com profissionais e empresas da área técnica.',
+          'Uma das maiores e mais tradicionais distribuidoras de autopeças e motopeças do Brasil. Atuação prática em ambiente corporativo estruturado com foco em disciplina operacional, organização administrativa e trabalho em equipe.',
       },
-      Pelegrino: {
-        label: 'Pelegrino',
-        fullName: 'Experiência Profissional — Pelegrino',
-        badge: 'Vivência Operacional & Equipe',
+      CREAS: {
+        label: 'CREAS',
+        fullName: 'Centro de Referência Especializado de Assistência Social',
+        badge: 'Atendimento Público Especializado',
         description:
-          'Experiência profissional prática voltada para rotina operacional, atendimento de qualidade, organização de processos e trabalho colaborativo em equipe.',
+          'Unidade pública voltada ao atendimento especializado em situações de alta complexidade social, onde o atendimento ao público exige responsabilidade, escuta ativa, comunicação assertiva e agilidade em encaminhamentos.',
       },
       SENAI: {
         label: 'SENAI',
@@ -326,7 +388,7 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       eyebrow: '02 · Projetos',
       title: 'Sistemas & Arquitetura em Destaque',
       subtitle:
-        'Passe o mouse sobre os badges de tecnologia para destacar o ecossistema de cada projeto.',
+        'Passe o mouse sobre os badges de tecnologia para destacar a cor oficial de cada ecossistema.',
       viewGithub: 'Ver no GitHub',
       details: 'Detalhes',
       closeModal: 'Fechar',
@@ -455,7 +517,7 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       eyebrow: '03 · Experiência',
       title: 'Pesquisa & Trajetória Profissional',
       subtitle:
-        'Vivência em pesquisa científica financiada, atendimento técnico regulatório e rotina operacional.',
+        'Pesquisa científica financiada pela FAPESP somada à experiência corporativa na Pellegrino e atendimento público no CREAS.',
       items: [
         {
           id: 'ic-fapesp',
@@ -466,41 +528,41 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
           icon: 'flask',
           current: true,
           descriptionParts: [
-            'Pesquisa financiada pela ',
-            { term: 'FAPESP' },
-            ' sobre arquitetura de dados híbrida (PostgreSQL + JSONB/GIN) e pipeline ETL em Java 21 para integração e auditoria regulatória da ',
+            'Arquitetura de dados híbrida (PostgreSQL + JSONB/GIN) e pipeline ETL em Java 21 para auditoria regulatória da ',
             { term: 'ANEEL' },
-            ', sob orientação do Prof. Dr. Danilo Hernane Spatti.',
+            ', com bolsa de Iniciação Científica financiada pela ',
+            { term: 'FAPESP' },
+            ' sob orientação do Prof. Dr. Danilo Hernane Spatti.',
           ],
           skills: ['Java 21', 'PostgreSQL / JSONB', 'Spring Boot 3', 'Docker'],
         },
         {
-          id: 'crea',
-          role: 'Atendimento ao Público',
-          institution: 'CREA',
-          institutionTerm: 'CREA',
-          period: '[INSERIR PERÍODO DO LINKEDIN]',
-          icon: 'building',
-          descriptionParts: [
-            'Atendimento presencial e remoto a profissionais e empresas junto ao ',
-            { term: 'CREA' },
-            ', orientando sobre processos regulatórios, organizando demandas e assegurando comunicação clara e resolutiva.',
-          ],
-          skills: ['Atendimento Técnico', 'Processos Regulatórios', 'Comunicação'],
-        },
-        {
-          id: 'pelegrino',
-          role: '[INSERIR CARGO DO LINKEDIN]',
-          institution: 'Pelegrino',
-          institutionTerm: 'Pelegrino',
-          period: '[INSERIR PERÍODO DO LINKEDIN]',
+          id: 'pellegrino',
+          role: 'Jovem Aprendiz (Assistente Geral)',
+          institution: 'Pellegrino Autopeças e Motopeças',
+          institutionTerm: 'Pellegrino',
+          period: 'abr. de 2023 – fev. de 2024 · 11 meses · Varginha, MG',
           icon: 'briefcase',
           descriptionParts: [
-            '[INSERIR BREVE DESCRIÇÃO DAS ATIVIDADES DO LINKEDIN] — Atuação na ',
-            { term: 'Pelegrino' },
-            ' com foco em rotina operacional, atendimento e trabalho em equipe.',
+            'Atuação presencial em meio período como assistente geral na ',
+            { term: 'Pellegrino' },
+            ', apoiando rotinas operacionais, organização administrativa e trabalho em equipe em uma das maiores distribuidoras de autopeças e motopeças do país.',
           ],
-          skills: ['Rotina Operacional', 'Trabalho em Equipe', 'Atendimento'],
+          skills: ['Rotinas Operacionais', 'Organização Administrativa', 'Trabalho em Equipe'],
+        },
+        {
+          id: 'creas',
+          role: 'Jovem Aprendiz (Atendimento e Encaminhamento)',
+          institution: 'CREAS',
+          institutionTerm: 'CREAS',
+          period: 'fev. de 2021 – nov. de 2021 · 10 meses · Varginha, MG',
+          icon: 'building',
+          descriptionParts: [
+            'Atendimento ao público e encaminhamento de demandas no ',
+            { term: 'CREAS' },
+            ' (Centro de Referência Especializado de Assistência Social), desenvolvendo comunicação clara, escuta ativa, empatia e organização de processos.',
+          ],
+          skills: ['Atendimento ao Público', 'Escuta Ativa', 'Organização de Processos'],
         },
       ],
     },
@@ -546,7 +608,11 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
     },
     contact: {
       eyebrow: '05 · Contato',
-      title: 'Vamos construir algo robusto juntos?',
+      phrases: [
+        'Vamos aplicar IA no seu negócio?',
+        'Me mande uma mensagem!',
+        'Vamos construir algo juntos?',
+      ],
       subtitle:
         'Aberto a oportunidades de Estágio e Desenvolvedor Júnior em Engenharia Backend (Java), Arquitetura de Dados e Agentes de IA.',
       emailLabel: 'E-mail',
@@ -565,6 +631,35 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       formacao: 'Education',
       contato: 'Contact',
     },
+    sidebar: {
+      subtitle: 'Backend & AI Dev',
+      socialsLabel: 'SOCIALS',
+      viewResume: 'View Resume',
+      collapse: 'Collapse',
+      expand: 'Expand',
+    },
+    resumeModal: {
+      title: 'Executive Resume',
+      subtitle: 'Backend Engineering (Java 21) · Data Architecture · AI Agents',
+      summaryTitle: 'Profile',
+      summary:
+        'Information Systems undergraduate at ICMC-USP (São Carlos), FAPESP Undergraduate Research Scholar building hybrid PostgreSQL/JSONB architectures for ANEEL compliance auditing, and SENAI Computer Networks graduate.',
+      experienceTitle: 'Experience & Research',
+      educationTitle: 'Education',
+      stackTitle: 'Core Technologies',
+      stackItems: [
+        'Java 21',
+        'Spring Boot 3',
+        'Spring WebFlux',
+        'PostgreSQL / JSONB',
+        'Docker',
+        'LLMs',
+        'PowerShell',
+        'C',
+      ],
+      printButton: 'Print / Save PDF',
+      closeButton: 'Close',
+    },
     hero: {
       availability: 'Open to Internships / Junior Backend Roles',
       greeting: "Hello World, I'm",
@@ -578,18 +673,23 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
         'I build resilient Java 21 & Spring Boot APIs, hybrid PostgreSQL/JSONB data architectures, and production-minded services integrated with LLMs.',
       primaryCta: 'View Projects',
       secondaryCta: 'GitHub',
-      contactCta: 'Contact',
-      avatarHint: 'Drop your photo at public/avatar.jpg',
+      resumeCta: 'View Resume',
       copyEmailLabel: 'Copy email',
       copiedLabel: 'Copied!',
+      stats: [
+        { value: '4+ Years', label: 'Software Developer', icon: 'code' },
+        { value: '15+ Projects', label: 'Java APIs, AI & Systems', icon: 'layers' },
+        { value: 'Network Technician', label: 'SENAI Graduate', icon: 'network' },
+        { value: 'Data Researcher', label: 'FAPESP Scholar · ICMC-USP', icon: 'database' },
+      ],
     },
     about: {
       eyebrow: '01 · About Me',
       title: 'Solid engineering, applied research, and practical execution',
-      hint: 'Hover or click the blue highlighted terms to explore context & selectivity',
+      hint: 'Hover or click the gold highlighted terms to explore context & selectivity',
       stats: [
         { label: 'Core Focus', value: 'Java 21 · Spring Boot · Data' },
-        { label: 'Scientific Research', value: 'FAPESP Fellow · ICMC-USP' },
+        { label: 'Scientific Research', value: 'FAPESP Scholar · ICMC-USP' },
         { label: 'Technical Foundation', value: 'B.S. USP + Network Tech' },
       ],
     },
@@ -615,19 +715,19 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
         description:
           'The federal regulator of Brazil’s power sector. Auditing datasets such as MCSE/MCPSE and BDGD involves high-volume hybrid relational/geospatial data under strict regulatory compliance.',
       },
-      CREA: {
-        label: 'CREA',
-        fullName: 'Regional Council of Engineering and Agronomy',
-        badge: 'Regulatory Operations & Support',
+      Pellegrino: {
+        label: 'Pellegrino',
+        fullName: 'Pellegrino Auto & Motorcycle Parts',
+        badge: 'National Corporate Experience',
         description:
-          'Hands-on public service experience handling regulatory workflows, clear technical communication, fast request resolution, and direct support for engineering professionals and companies.',
+          'One of the largest and most established automotive and motorcycle parts distributors in Brazil — providing real corporate experience centered on operational discipline, administrative organization, and teamwork.',
       },
-      Pelegrino: {
-        label: 'Pelegrino',
-        fullName: 'Professional Experience — Pelegrino',
-        badge: 'Operations & Teamwork',
+      CREAS: {
+        label: 'CREAS',
+        fullName: 'Specialized Reference Center for Social Assistance',
+        badge: 'Specialized Public Service',
         description:
-          'Practical professional experience centered on day-to-day operations, customer service, workflow organization, and collaborative teamwork.',
+          'A public unit dedicated to specialized support for high-complexity social cases, where front-desk public service demands high responsibility, active listening, assertive communication, and swift case routing.',
       },
       SENAI: {
         label: 'SENAI',
@@ -641,7 +741,7 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       eyebrow: '02 · Projects',
       title: 'Featured Systems & Architecture',
       subtitle:
-        'Hover over each technology badge to illuminate the stack behind each system.',
+        'Hover over each technology badge to illuminate the official color of each stack.',
       viewGithub: 'View on GitHub',
       details: 'Details',
       closeModal: 'Close',
@@ -770,52 +870,52 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       eyebrow: '03 · Experience',
       title: 'Research & Professional Experience',
       subtitle:
-        'Hands-on track record spanning funded scientific research, regulatory public support, and operations.',
+        'FAPESP-funded scientific research combined with corporate operations at Pellegrino and specialized public service at CREAS.',
       items: [
         {
           id: 'ic-fapesp',
-          role: 'Undergraduate Research Fellow (FAPESP)',
+          role: 'Undergraduate Research Scholar (FAPESP)',
           institution: 'ICMC-USP',
           institutionTerm: 'ICMC-USP',
           period: '2026 – Present',
           icon: 'flask',
           current: true,
           descriptionParts: [
-            'Research funded by ',
-            { term: 'FAPESP' },
-            ' on hybrid data architecture (PostgreSQL + JSONB/GIN) and streaming Java 21 ETL for ',
+            'Hybrid data architecture (PostgreSQL + JSONB/GIN) and streaming Java 21 ETL pipeline for ',
             { term: 'ANEEL' },
-            ' regulatory auditing, advised by Prof. Dr. Danilo Hernane Spatti.',
+            ' regulatory auditing, supported by a ',
+            { term: 'FAPESP' },
+            ' research fellowship under Prof. Dr. Danilo Hernane Spatti.',
           ],
           skills: ['Java 21', 'PostgreSQL / JSONB', 'Spring Boot 3', 'Docker'],
         },
         {
-          id: 'crea',
-          role: 'Public Service & Support',
-          institution: 'CREA',
-          institutionTerm: 'CREA',
-          period: '[INSERIR PERÍODO DO LINKEDIN]',
-          icon: 'building',
-          descriptionParts: [
-            'In-person and remote support for engineering professionals and companies at ',
-            { term: 'CREA' },
-            ', providing guidance on regulatory processes, organizing requests, and ensuring clear communication.',
-          ],
-          skills: ['Technical Support', 'Regulatory Processes', 'Communication'],
-        },
-        {
-          id: 'pelegrino',
-          role: '[INSERIR CARGO DO LINKEDIN]',
-          institution: 'Pelegrino',
-          institutionTerm: 'Pelegrino',
-          period: '[INSERIR PERÍODO DO LINKEDIN]',
+          id: 'pellegrino',
+          role: 'Apprentice (General Assistant)',
+          institution: 'Pellegrino Auto & Motorcycle Parts',
+          institutionTerm: 'Pellegrino',
+          period: 'Apr 2023 – Feb 2024 · 11 mos · Varginha, MG',
           icon: 'briefcase',
           descriptionParts: [
-            '[INSERIR BREVE DESCRIÇÃO DAS ATIVIDADES DO LINKEDIN] — Experience at ',
-            { term: 'Pelegrino' },
-            ' focused on daily operations, customer service, and collaborative teamwork.',
+            'On-site part-time general assistant at ',
+            { term: 'Pellegrino' },
+            ', supporting operational routines, administrative organization, and teamwork at one of Brazil’s largest automotive and motorcycle parts distributors.',
           ],
-          skills: ['Operations', 'Teamwork', 'Customer Service'],
+          skills: ['Operational Routines', 'Administrative Organization', 'Teamwork'],
+        },
+        {
+          id: 'creas',
+          role: 'Apprentice (Public Support & Case Routing)',
+          institution: 'CREAS',
+          institutionTerm: 'CREAS',
+          period: 'Feb 2021 – Nov 2021 · 10 mos · Varginha, MG',
+          icon: 'building',
+          descriptionParts: [
+            'Front-desk public service and case routing at ',
+            { term: 'CREAS' },
+            ' (Specialized Reference Center for Social Assistance), strengthening clear communication, active listening, empathy, and workflow organization.',
+          ],
+          skills: ['Public Support', 'Active Listening', 'Process Organization'],
         },
       ],
     },
@@ -861,7 +961,11 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
     },
     contact: {
       eyebrow: '05 · Contact',
-      title: "Let's build resilient systems together.",
+      phrases: [
+        "Let's apply AI to your business?",
+        'Send me a message!',
+        "Let's build something together?",
+      ],
       subtitle:
         'Open to Internship and Junior Software Engineer opportunities in Backend (Java), Data Architecture, and AI Agents.',
       emailLabel: 'Email',

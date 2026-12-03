@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { CONTACTS, TRANSLATIONS, type Language } from '../data/i18n';
+import { useTypewriter } from '../hooks/useTypewriter';
 import { GitHubIcon, LinkedInIcon } from './Icons';
 
 interface ContactSectionProps {
@@ -11,6 +12,14 @@ interface ContactSectionProps {
 export function ContactSection({ lang }: ContactSectionProps) {
   const t = TRANSLATIONS[lang].contact;
   const [copied, setCopied] = useState(false);
+
+  const animatedHeadline = useTypewriter({
+    phrases: t.phrases,
+    resetKey: `contact-${lang}`,
+    typeSpeedMs: 52,
+    deleteSpeedMs: 28,
+    pauseMs: 2100,
+  });
 
   async function handleCopyEmail() {
     try {
@@ -36,22 +45,34 @@ export function ContactSection({ lang }: ContactSectionProps) {
   return (
     <footer
       id="contato"
-      className="scroll-mt-20 border-t border-blue-500/15 bg-[#040712]/80 pt-20 pb-28 backdrop-blur-xl sm:pt-24 sm:pb-32"
+      className="scroll-mt-16 border-t border-[#D6B98C]/[0.14] bg-[#0B0B0D]/90 pt-20 pb-28 backdrop-blur-xl sm:pt-24 lg:pb-16"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-sky-400">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#D6B98C]">
             {t.eyebrow}
           </p>
-          <h2 className="mt-2.5 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            {t.title}
+
+          {/* Animated Dynamic Typewriter Headline */}
+          <h2
+            aria-live="polite"
+            className="mt-3 flex min-h-[3.2rem] items-center text-3xl font-bold tracking-tight text-[#F7F5F0] sm:min-h-[3.75rem] sm:text-4xl lg:text-5xl"
+          >
+            <span className="bg-gradient-to-r from-[#F7F5F0] via-[#E8D3B0] to-[#D6B98C] bg-clip-text text-transparent">
+              {animatedHeadline}
+            </span>
+            <span
+              aria-hidden="true"
+              className="animate-cursor-blink ml-1.5 inline-block h-8 w-[3px] shrink-0 rounded-full bg-[#C9A461] sm:h-10"
+            />
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300/90 sm:text-base">
+
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
             {t.subtitle}
           </p>
 
@@ -63,20 +84,20 @@ export function ContactSection({ lang }: ContactSectionProps) {
               rel="noopener noreferrer"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.96 }}
-              className="group flex items-center justify-between rounded-2xl border border-blue-500/15 bg-[#0C1326]/90 px-5 py-4 transition-colors duration-200 hover:border-sky-400/45"
+              className="group flex items-center justify-between rounded-2xl border border-[#D6B98C]/[0.16] bg-[#16161A] px-5 py-4 transition-colors duration-200 hover:border-[#D6B98C]/[0.45]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-400/25 bg-blue-500/10 text-sky-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D6B98C]/25 bg-[#D6B98C]/10 text-[#E8D3B0]">
                   <GitHubIcon className="h-[18px] w-[18px]" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-slate-400">GitHub</p>
-                  <p className="truncate font-mono text-xs font-medium text-slate-100 transition-colors group-hover:text-sky-300">
+                  <p className="font-mono text-[11px] text-[#A1A1AA]">GitHub</p>
+                  <p className="truncate font-mono text-xs font-medium text-[#F7F5F0] transition-colors group-hover:text-[#F2DFB6]">
                     {CONTACTS.githubHandle}
                   </p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#A1A1AA] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#F2DFB6]" />
             </motion.a>
 
             {/* LinkedIn */}
@@ -86,38 +107,38 @@ export function ContactSection({ lang }: ContactSectionProps) {
               rel="noopener noreferrer"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.96 }}
-              className="group flex items-center justify-between rounded-2xl border border-blue-500/15 bg-[#0C1326]/90 px-5 py-4 transition-colors duration-200 hover:border-sky-400/45"
+              className="group flex items-center justify-between rounded-2xl border border-[#D6B98C]/[0.16] bg-[#16161A] px-5 py-4 transition-colors duration-200 hover:border-[#D6B98C]/[0.45]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-400/25 bg-blue-500/10 text-sky-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D6B98C]/25 bg-[#D6B98C]/10 text-[#E8D3B0]">
                   <LinkedInIcon className="h-[18px] w-[18px]" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-slate-400">
+                  <p className="font-mono text-[11px] text-[#A1A1AA]">
                     LinkedIn
                   </p>
-                  <p className="truncate font-mono text-xs font-medium text-slate-100 transition-colors group-hover:text-sky-300">
+                  <p className="truncate font-mono text-xs font-medium text-[#F7F5F0] transition-colors group-hover:text-[#F2DFB6]">
                     {CONTACTS.linkedinHandle}
                   </p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#A1A1AA] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#F2DFB6]" />
             </motion.a>
 
             {/* Email + Animated Copy Button */}
-            <div className="flex items-center justify-between gap-2 rounded-2xl border border-blue-500/15 bg-[#0C1326]/90 px-5 py-4 transition-colors duration-200 hover:border-sky-400/45">
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#D6B98C]/[0.16] bg-[#16161A] px-5 py-4 transition-colors duration-200 hover:border-[#D6B98C]/[0.45]">
               <a
                 href={`mailto:${CONTACTS.email}`}
                 className="group flex min-w-0 flex-1 items-center gap-3.5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-400/25 bg-blue-500/10 text-sky-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D6B98C]/25 bg-[#D6B98C]/10 text-[#E8D3B0]">
                   <Mail className="h-[18px] w-[18px]" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-slate-400">
+                  <p className="font-mono text-[11px] text-[#A1A1AA]">
                     {t.emailLabel}
                   </p>
-                  <p className="truncate font-mono text-xs font-medium text-slate-100 transition-colors group-hover:text-sky-300">
+                  <p className="truncate font-mono text-xs font-medium text-[#F7F5F0] transition-colors group-hover:text-[#F2DFB6]">
                     {CONTACTS.email}
                   </p>
                 </div>
@@ -130,8 +151,8 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 aria-label={t.copyButton}
                 className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 font-mono text-[11px] font-semibold transition-all duration-200 ${
                   copied
-                    ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.28)]'
-                    : 'border-blue-400/25 bg-blue-500/10 text-sky-200 hover:border-sky-400/50 hover:bg-blue-500/20 hover:text-white'
+                    ? 'border-[#F2DFB6]/60 bg-gradient-to-r from-[#C9A461] to-[#F2DFB6] text-[#0B0B0D] shadow-[0_0_18px_rgba(214,185,140,0.4)]'
+                    : 'border-[#D6B98C]/30 bg-[#D6B98C]/10 text-[#E8D3B0] hover:border-[#D6B98C]/60 hover:bg-[#D6B98C]/20 hover:text-[#F2DFB6]'
                 }`}
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -165,7 +186,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-2 border-t border-blue-500/15 pt-7 font-mono text-xs text-slate-500 sm:flex-row sm:items-center">
+          <div className="mt-14 flex flex-col items-start justify-between gap-2 border-t border-[#D6B98C]/[0.12] pt-7 font-mono text-xs text-[#A1A1AA]/75 sm:flex-row sm:items-center">
             <p>
               © {CONTACTS.copyrightYear} {CONTACTS.fullName} · {t.location}
             </p>

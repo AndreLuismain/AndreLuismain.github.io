@@ -14,9 +14,9 @@ interface EducationSectionProps {
 
 function EducationIcon({ type }: { type: EducationItem['icon'] }) {
   return type === 'graduation' ? (
-    <GraduationCap className="h-5 w-5 text-sky-300" />
+    <GraduationCap className="h-5 w-5 text-[#E8D3B0]" />
   ) : (
-    <Network className="h-5 w-5 text-sky-300" />
+    <Network className="h-5 w-5 text-[#E8D3B0]" />
   );
 }
 
@@ -24,21 +24,21 @@ export function EducationSection({ lang }: EducationSectionProps) {
   const t = TRANSLATIONS[lang].education;
 
   return (
-    <section id="formacao" className="scroll-mt-20 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="formacao" className="scroll-mt-16 py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-sky-400">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#D6B98C]">
             {t.eyebrow}
           </p>
-          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F7F5F0] sm:text-4xl">
             {t.title}
           </h2>
-          <p className="mt-2.5 max-w-2xl text-sm text-slate-400 sm:text-base">
+          <p className="mt-2.5 max-w-2xl text-sm text-[#A1A1AA] sm:text-base">
             {t.subtitle}
           </p>
         </motion.div>
@@ -55,22 +55,22 @@ export function EducationSection({ lang }: EducationSectionProps) {
                 delay: index * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative flex flex-col justify-between rounded-2xl border border-blue-500/15 bg-[#0C1326]/90 p-6 backdrop-blur-xl shadow-[0_14px_40px_rgba(2,6,23,0.65)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/35"
+              className="group relative flex flex-col justify-between rounded-2xl border border-[#D6B98C]/[0.16] bg-[#16161A]/95 p-6 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.65)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D6B98C]/[0.45]"
             >
               <div>
-                {/* Header: Circular Icon + Period Pill */}
+                {/* Header: Circular Sand/Gold Icon + Period Pill */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-blue-400/30 bg-gradient-to-br from-blue-600/30 via-blue-500/20 to-sky-400/20 shadow-[0_0_20px_rgba(59,130,246,0.22)]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D6B98C]/35 bg-gradient-to-br from-[#C9A461]/25 via-[#D6B98C]/15 to-[#F2DFB6]/10 shadow-[0_0_20px_rgba(214,185,140,0.16)]">
                     <EducationIcon type={item.icon} />
                   </div>
 
-                  <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 font-mono text-[11px] font-medium text-sky-200">
+                  <span className="rounded-full border border-[#D6B98C]/25 bg-[#D6B98C]/10 px-3 py-1 font-mono text-[11px] font-medium text-[#E8D3B0]">
                     {item.period}
                   </span>
                 </div>
 
                 {/* Degree & Institution */}
-                <h3 className="mt-5 text-lg font-bold tracking-tight text-white sm:text-xl">
+                <h3 className="mt-5 text-lg font-bold tracking-tight text-[#F7F5F0] sm:text-xl">
                   {item.degree}
                 </h3>
 
@@ -78,18 +78,18 @@ export function EducationSection({ lang }: EducationSectionProps) {
                   <InteractiveTerm
                     termKey={item.institutionTerm}
                     lang={lang}
-                    className="text-blue-400 hover:text-sky-300"
+                    className="text-[#D6B98C] hover:text-[#F2DFB6]"
                   >
                     {item.institution}
                   </InteractiveTerm>
-                  <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-400">
-                    <MapPin className="h-3.5 w-3.5 text-sky-400/75" />
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-[#A1A1AA]">
+                    <MapPin className="h-3.5 w-3.5 text-[#C9A461]" />
                     {item.location}
                   </span>
                 </div>
 
                 {/* Description */}
-                <p className="mt-3.5 text-sm leading-relaxed text-slate-300/90">
+                <p className="mt-3.5 text-sm leading-relaxed text-[#A1A1AA]">
                   {item.descriptionParts.map((part, i) =>
                     typeof part === 'string' ? (
                       <span key={i}>{part}</span>
@@ -113,10 +113,10 @@ export function EducationSection({ lang }: EducationSectionProps) {
                 ))}
               </div>
 
-              {/* Bottom Blue Gradient Accent Bar */}
+              {/* Bottom Sand/Gold Gradient Accent Bar */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] rounded-b-2xl bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400 opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] rounded-b-2xl bg-gradient-to-r from-[#C9A461] via-[#D6B98C] to-[#F2DFB6] opacity-70 transition-opacity duration-300 group-hover:opacity-100"
               />
             </motion.article>
           ))}

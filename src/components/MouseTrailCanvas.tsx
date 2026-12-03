@@ -8,13 +8,13 @@ interface TrailNode {
   radius: number;
   life: number;
   maxLife: number;
-  hue: 'blue' | 'sky' | 'indigo';
+  tone: 'sand' | 'champagne' | 'gold';
 }
 
-const COLORS: Record<TrailNode['hue'], [number, number, number]> = {
-  blue: [59, 130, 246],   // #3B82F6
-  sky: [56, 189, 248],    // #38BDF8
-  indigo: [37, 99, 235],  // #2563EB
+const COLORS: Record<TrailNode['tone'], [number, number, number]> = {
+  sand: [214, 185, 140],       // #D6B98C
+  champagne: [232, 211, 176],  // #E8D3B0
+  gold: [201, 164, 97],        // #C9A461
 };
 
 export function MouseTrailCanvas() {
@@ -40,8 +40,8 @@ export function MouseTrailCanvas() {
     const nodes: TrailNode[] = [];
     let lastX: number | null = null;
     let lastY: number | null = null;
-    const hues: TrailNode['hue'][] = ['blue', 'sky', 'indigo'];
-    let hueIdx = 0;
+    const tones: TrailNode['tone'][] = ['sand', 'champagne', 'gold'];
+    let toneIdx = 0;
 
     function resize() {
       width = window.innerWidth;
@@ -60,16 +60,16 @@ export function MouseTrailCanvas() {
       nodes.push({
         x,
         y,
-        vx: dx * 0.045 + (Math.random() - 0.5) * 0.35,
-        vy: dy * 0.045 + (Math.random() - 0.5) * 0.35,
+        vx: dx * 0.04 + (Math.random() - 0.5) * 0.3,
+        vy: dy * 0.04 + (Math.random() - 0.5) * 0.3,
         radius: 26 + speed * 0.85,
         life: 0,
         maxLife: 34 + Math.random() * 14,
-        hue: hues[hueIdx++ % hues.length],
+        tone: tones[toneIdx++ % tones.length],
       });
 
-      if (nodes.length > 65) {
-        nodes.splice(0, nodes.length - 65);
+      if (nodes.length > 60) {
+        nodes.splice(0, nodes.length - 60);
       }
     }
 
@@ -84,8 +84,6 @@ export function MouseTrailCanvas() {
         const dx = x - lastX;
         const dy = y - lastY;
         const dist = Math.hypot(dx, dy);
-
-        // Interpolate along fast mouse movement so the trail stays fluid and continuous
         const steps = Math.min(Math.max(1, Math.floor(dist / 16)), 5);
         for (let i = 1; i <= steps; i++) {
           const t = i / steps;
@@ -128,10 +126,9 @@ export function MouseTrailCanvas() {
         n.vx *= 0.96;
         n.vy *= 0.96;
 
-        // Gently expand like soft blue nebula mist as it dissipates
-        const currentRadius = n.radius * (1 + progress * 1.45);
-        const [r, g, b] = COLORS[n.hue];
-        const alpha = 0.085 * fade;
+        const currentRadius = n.radius * (1 + progress * 1.4);
+        const [r, g, b] = COLORS[n.tone];
+        const alpha = 0.08 * fade;
 
         const gradient = ctx.createRadialGradient(
           n.x,
@@ -142,7 +139,7 @@ export function MouseTrailCanvas() {
           currentRadius,
         );
         gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha})`);
-        gradient.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${alpha * 0.4})`);
+        gradient.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${alpha * 0.42})`);
         gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
 
         ctx.fillStyle = gradient;
@@ -151,7 +148,7 @@ export function MouseTrailCanvas() {
         ctx.fill();
       }
 
-      // Subtle glowing ribbon connecting the newest trail points
+      // Soft golden-sand luminous ribbon connecting the newest points
       if (nodes.length > 2) {
         const recentStart = Math.max(0, nodes.length - 16);
         for (let i = recentStart + 1; i < nodes.length; i++) {
@@ -161,9 +158,9 @@ export function MouseTrailCanvas() {
           if (dist > 140) continue;
 
           const progress = curr.life / curr.maxLife;
-          const alpha = 0.14 * (1 - progress);
-          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
-          ctx.lineWidth = Math.max(1, 3.2 * (1 - progress));
+          const alpha = 0.25 * (1 - progress);
+          ctx.strokeStyle = `rgba(214, 185, 140, ${alpha})`;
+          ctx.lineWidth = Math.max(1, 3 * (1 - progress));
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(prev.x, prev.y);

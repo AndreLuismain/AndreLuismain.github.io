@@ -29,9 +29,9 @@ export function InteractiveTerm({
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const vw = window.innerWidth;
-    if (rect.left < 160) {
+    if (rect.left < 180) {
       setAlign('left');
-    } else if (vw - rect.right < 160) {
+    } else if (vw - rect.right < 180) {
       setAlign('right');
     } else {
       setAlign('center');
@@ -113,7 +113,7 @@ export function InteractiveTerm({
         }}
         aria-expanded={open}
         aria-describedby={open ? popoverId : undefined}
-        className={`cursor-pointer border-b border-dotted border-sky-400/80 font-semibold text-sky-300 transition-colors duration-150 hover:border-sky-300 hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 ${className}`}
+        className={`cursor-pointer border-b border-dotted border-[#D6B98C]/80 font-semibold text-[#E8D3B0] transition-colors duration-150 hover:border-[#F2DFB6] hover:text-[#F2DFB6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B98C] ${className}`}
       >
         {children ?? data.label}
       </motion.button>
@@ -129,11 +129,11 @@ export function InteractiveTerm({
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             onMouseEnter={handleOpen}
             onMouseLeave={handleDelayedClose}
-            className={`absolute bottom-full z-50 mb-3 w-72 max-w-[85vw] rounded-2xl border border-blue-400/30 bg-[#0B1224]/95 p-4 text-left backdrop-blur-xl shadow-[0_20px_50px_rgba(2,6,23,0.92),0_0_30px_rgba(59,130,246,0.2)] sm:w-80 ${positionClass}`}
+            className={`absolute bottom-full z-50 mb-3 w-72 max-w-[85vw] rounded-2xl border border-[#D6B98C]/40 bg-[#16161A]/95 p-4 text-left backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_28px_rgba(214,185,140,0.16)] sm:w-80 ${positionClass}`}
           >
             <div className="flex items-start justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-blue-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-sky-300">
-                <Sparkles className="h-3 w-3 shrink-0" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D6B98C]/30 bg-[#D6B98C]/12 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#E8D3B0]">
+                <Sparkles className="h-3 w-3 shrink-0 text-[#C9A461]" />
                 {data.badge}
               </span>
               <button
@@ -143,16 +143,16 @@ export function InteractiveTerm({
                   setOpen(false);
                 }}
                 aria-label="Fechar popup"
-                className="cursor-pointer rounded-md p-0.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="cursor-pointer rounded-md p-0.5 text-[#A1A1AA] transition-colors hover:bg-white/10 hover:text-[#F7F5F0]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
 
-            <p className="mt-2.5 text-sm font-semibold leading-snug text-white">
+            <p className="mt-2.5 text-sm font-semibold leading-snug text-[#F7F5F0]">
               {data.fullName}
             </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">
               {data.description}
             </p>
           </motion.div>
