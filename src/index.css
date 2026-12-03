@@ -20,8 +20,15 @@
     background-color: #0B0B0D;
     color: #F7F5F0;
     font-family: var(--font-sans);
+    font-size: 100%;
     scroll-behavior: smooth;
     color-scheme: dark;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 90%;
+    }
   }
 
   body {

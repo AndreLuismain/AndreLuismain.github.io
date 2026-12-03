@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CONTACTS, type Language } from '../data/i18n';
+import type { Language } from '../data/i18n';
 
 interface TopBarProps {
   lang: Language;
@@ -18,20 +18,7 @@ export function TopBar({
         hideOnDesktop ? 'lg:pointer-events-none lg:opacity-0' : 'opacity-100'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        {/* Brand */}
-        <motion.a
-          href="#home"
-          whileTap={{ scale: 0.96 }}
-          className="group inline-flex items-center gap-2.5 rounded-full border border-[#D6B98C]/[0.18] bg-[#16161A]/80 px-3.5 py-1.5 font-mono text-xs font-medium tracking-tight text-[#F7F5F0] backdrop-blur-xl transition-colors hover:border-[#D6B98C]/45 hover:text-[#F2DFB6]"
-        >
-          <span
-            className="h-2 w-2 rounded-full bg-gradient-to-tr from-[#C9A461] to-[#F2DFB6] shadow-[0_0_10px_rgba(214,185,140,0.8)] transition-transform duration-200 group-hover:scale-125"
-            aria-hidden="true"
-          />
-          <span>{CONTACTS.brand}</span>
-        </motion.a>
-
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-end px-5 sm:px-8 lg:px-10">
         {/* PT | EN Language Switcher Pill */}
         <div
           role="group"

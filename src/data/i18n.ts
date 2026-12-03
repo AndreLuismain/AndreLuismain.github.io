@@ -55,6 +55,14 @@ export interface OtherProjectItem {
   repoUrl: string;
 }
 
+export interface MonorepoProjectItem {
+  code: string;
+  title: string;
+  description: string;
+  stack: string[];
+  repoUrl: string;
+}
+
 export interface ExperienceItem {
   id: string;
   role: string;
@@ -161,7 +169,7 @@ export function getTechGlowStyle(tech: string): TechGlowStyle {
       shadow: '0 0 18px rgba(155, 89, 182, 0.48), inset 0 0 10px rgba(155, 89, 182, 0.18)',
     };
   }
-  if (key.includes('assembly') || key === 'c' || key.includes('c11') || key.includes('rest')) {
+  if (key.includes('assembly') || key === 'c' || key.includes('c11') || key.includes('rest') || key.includes('streams') || key.includes('csv')) {
     return {
       accent: '#38BDF8',
       border: 'rgba(56, 189, 248, 0.75)',
@@ -233,16 +241,21 @@ export interface PortfolioTranslation {
   projects: {
     eyebrow: string;
     title: string;
-    subtitle: string;
     viewGithub: string;
     details: string;
     closeModal: string;
     architectureTitle: string;
     stackTitle: string;
     otherTitle: string;
-    otherSubtitle: string;
+    viewMore: string;
+    monoModalEyebrow: string;
+    monoModalTitle: string;
+    monoModalDescription: string;
+    monoModalFooterCta: string;
+    monoRepoUrl: string;
     featured: FeaturedProjectItem[];
     others: OtherProjectItem[];
+    monorepoProjects: MonorepoProjectItem[];
   };
   experience: {
     eyebrow: string;
@@ -387,15 +400,19 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
     projects: {
       eyebrow: '02 · Projetos',
       title: 'Sistemas & Arquitetura em Destaque',
-      subtitle:
-        'Passe o mouse sobre os badges de tecnologia para destacar a cor oficial de cada ecossistema.',
       viewGithub: 'Ver no GitHub',
       details: 'Detalhes',
       closeModal: 'Fechar',
       architectureTitle: 'Decisões de Arquitetura',
       stackTitle: 'Stack & Tecnologias',
       otherTitle: 'Outros Projetos & Fundamentos',
-      otherSubtitle: 'Versatilidade em baixo nível, 3D e infraestrutura',
+      viewMore: 'Ver mais',
+      monoModalEyebrow: 'Monorepositório · AndreLuismain/Java-Projects',
+      monoModalTitle: 'Catálogo Java 21, Spring Boot & Agentes de IA',
+      monoModalDescription:
+        'Microsserviços, APIs REST, engines concorrentes e agentes de IA desenvolvidos com foco em consistência transacional, segurança e arquitetura limpa.',
+      monoModalFooterCta: 'Ver repositório completo no GitHub',
+      monoRepoUrl: 'https://github.com/AndreLuismain/Java-Projects',
       featured: [
         {
           id: 'ic-aneel-hybrid-database',
@@ -486,30 +503,116 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
         {
           title: 'Monorepositório Java-Projects (11 projetos)',
           description:
-            'Inclui motor de recomendação IC, orquestrador de relatórios, analisador de editais anti-SSRF e agendamento com lock pessimista.',
+            'Coleção de microsserviços, APIs REST e agentes de IA em Java 21 e Spring Boot 3.',
           stack: ['Java 21', 'Spring Boot 3', 'LLMs'],
           repoUrl: 'https://github.com/AndreLuismain/Java-Projects',
         },
         {
-          title: 'Simulador de Aula do Simões (Assembly 16-bit & C)',
+          title: 'Motor de Recomendação de Pesquisas IC',
           description:
-            'Jogo em Assembly para o Processador ICMC-USP com escrita direta em memória de vídeo e simulador de CPU/ULA em C.',
-          stack: ['Assembly', 'C'],
-          repoUrl: 'https://github.com/AndreLuismain/Simulador-de-Aula-do-Simoes',
+            'Pipeline ETL com deduplicação SHA-256 e ranqueamento híbrido (70% determinístico + 30% semântico via LLM).',
+          stack: ['Java 21', 'Spring Boot 3', 'LLMs'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/11-motor-recomendacao-pesquisas',
         },
         {
-          title: 'EICerrado (Unity 6 & C#)',
+          title: 'Analisador de Editais de IC (Anti-SSRF)',
           description:
-            'Jogo educacional 3D sobre o bioma Cerrado com IA via NavMesh, avaliação fotográfica por Raycasting/Frustum e arquitetura em 13 namespaces.',
-          stack: ['C#', 'Unity 6'],
-          repoUrl: 'https://github.com/AndreLuismain/JogoCerrado',
+            'Coleta automatizada com proteção anti-SSRF, rate limiting por domínio e extração estruturada via Gemini API.',
+          stack: ['Java 21', 'WebFlux', 'PostgreSQL'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/analisador-editais-ic',
         },
         {
           title: 'Automação Active Directory (PowerShell & Java LDAP)',
           description:
             'Provisionamento em lote de OUs/usuários, endurecimento via GPO e módulo de consulta LDAP/JNDI em Java.',
           stack: ['PowerShell', 'Active Directory', 'Java 21'],
-          repoUrl: 'https://github.com/AndreLuismain/senai-security-active-directory',
+          repoUrl:
+            'https://github.com/AndreLuismain/senai-security-active-directory',
+        },
+      ],
+      monorepoProjects: [
+        {
+          code: '08',
+          title: 'Simulador de Transações Pix',
+          description:
+            'Motor financeiro em centavos inteiros com prevenção de deadlocks (SELECT FOR UPDATE ordenado por UUID), Append-Only Ledger, Transactional Outbox e idempotência.',
+          stack: ['Java 21', 'Spring Boot 3', 'JPA', 'Flyway', 'PostgreSQL'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/08-simulador-transacoes-pix',
+        },
+        {
+          code: '09',
+          title: 'API Gateway Reativo de Agentes',
+          description:
+            'Gateway não-bloqueante em WebFlux com Token Bucket Rate Limiting, classificador de complexidade de prompts (FAST vs. ROBUST) e X-Correlation-Id.',
+          stack: ['Java 21', 'Spring WebFlux', 'Project Reactor'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/09-api-gateway-agentes',
+        },
+        {
+          code: '10',
+          title: 'Agente Documentador de Código Legado',
+          description:
+            'Análise estática e documentação automática (COBOL, Pascal, C, Java) com defesa contra path traversal, sanitização de credenciais e cache SHA-256.',
+          stack: ['Java 21', 'Spring Boot 3', 'SHA-256', 'REST'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/10-agente-documentador-legado',
+        },
+        {
+          code: '11',
+          title: 'Motor de Recomendação de Pesquisas IC',
+          description:
+            'Pipeline ETL com deduplicação por hash SHA-256 e ranqueamento híbrido (determinístico + semântico via LLM) com fallback.',
+          stack: ['Java 21', 'Spring Boot 3', 'JPA', 'PostgreSQL'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/11-motor-recomendacao-pesquisas',
+        },
+        {
+          code: '07',
+          title: 'Agendamento de Laboratórios e Salas',
+          description:
+            'Controle de concorrência pessimista (PESSIMISTIC_WRITE) contra double-booking, interseção temporal e exportação em CSV.',
+          stack: ['Java 21', 'Spring Boot 3', 'JPA', 'Flyway'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/07-agendamento-laboratorios-salas',
+        },
+        {
+          code: '06',
+          title: 'API de Orquestração de Relatórios IC',
+          description:
+            'Ingestão idempotente de apontamentos semanais, classificação de esforço via Agente LLM com fallback heurístico e geração em Markdown.',
+          stack: ['Java 21', 'Spring Boot 3', 'JPA', 'Flyway'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/06-api-orquestracao-relatorios-ic',
+        },
+        {
+          code: '05',
+          title: 'Analisador de Editais de IC',
+          description:
+            'Coleta automatizada com defesa anti-SSRF, Rate Limiting por domínio, processamento assíncrono (@Async) e extração via Gemini API.',
+          stack: ['Java 21', 'Spring Boot 3', 'WebFlux', 'PostgreSQL'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/analisador-editais-ic',
+        },
+        {
+          code: '04',
+          title: 'API de Gerenciamento de Obras Elétricas',
+          description:
+            'API RESTful em camadas para controle de cronograma e orçamento de obras elétricas com PostgreSQL via Docker Compose.',
+          stack: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Docker'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/04%20API%20Gerenciamento%20Obras',
+        },
+        {
+          code: '03',
+          title: 'Analisador de Dados ANEEL',
+          description:
+            'Processamento analítico em memória de CSVs regulatórios do setor elétrico com Java Streams API e precisão BigDecimal.',
+          stack: ['Java 21', 'Streams API', 'CSV'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/03%20Analisador%20Dados%20Aneel',
         },
       ],
     },
@@ -528,13 +631,13 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
           icon: 'flask',
           current: true,
           descriptionParts: [
-            'Arquitetura de dados híbrida (PostgreSQL + JSONB/GIN) e pipeline ETL em Java 21 para auditoria regulatória da ',
-            { term: 'ANEEL' },
-            ', com bolsa de Iniciação Científica financiada pela ',
+            'Pesquisa financiada pela ',
             { term: 'FAPESP' },
-            ' sob orientação do Prof. Dr. Danilo Hernane Spatti.',
+            ' sob orientação do Prof. Dr. Danilo Hernane Spatti, investigando arquiteturas de bancos de dados híbridos e persistência multimodelo em PostgreSQL 15+ — combinando tabelas relacionais contábeis (MCSE/MCPSE) com dados geográficos semiestruturados da BDGD em JSONB e índices invertidos GIN. Aplicada à auditoria de conformidade regulatória e Revisão Tarifária Periódica da ',
+            { term: 'ANEEL' },
+            ' no setor elétrico, inclui o desenvolvimento de um pipeline ETL em streaming com Java 21 (Jackson Streaming API + Hibernate) e API REST em Spring Boot 3.',
           ],
-          skills: ['Java 21', 'PostgreSQL / JSONB', 'Spring Boot 3', 'Docker'],
+          skills: ['Java 21', 'Spring Boot 3', 'PostgreSQL / JSONB', 'Docker'],
         },
         {
           id: 'pellegrino',
@@ -619,7 +722,8 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       copyButton: 'Copiar',
       copiedButton: 'Copiado!',
       location: 'São Carlos, SP · ICMC-USP',
-      builtWith: 'React · TypeScript · Tailwind · Framer Motion',
+      builtWith:
+        'Inteligência Artificial · LLMs · Engenharia Backend · Arquitetura Inteligente',
     },
   },
   en: {
@@ -740,15 +844,19 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
     projects: {
       eyebrow: '02 · Projects',
       title: 'Featured Systems & Architecture',
-      subtitle:
-        'Hover over each technology badge to illuminate the official color of each stack.',
       viewGithub: 'View on GitHub',
       details: 'Details',
       closeModal: 'Close',
       architectureTitle: 'Architectural Decisions',
       stackTitle: 'Stack & Technologies',
       otherTitle: 'Other Projects & CS Fundamentals',
-      otherSubtitle: 'Low-level systems, 3D engineering, and infrastructure',
+      viewMore: 'View more',
+      monoModalEyebrow: 'Monorepo · AndreLuismain/Java-Projects',
+      monoModalTitle: 'Java 21, Spring Boot & AI Agents Catalog',
+      monoModalDescription:
+        'Microservices, REST APIs, concurrent engines, and AI agents built around transactional consistency, security, and clean architecture.',
+      monoModalFooterCta: 'View full repository on GitHub',
+      monoRepoUrl: 'https://github.com/AndreLuismain/Java-Projects',
       featured: [
         {
           id: 'ic-aneel-hybrid-database',
@@ -839,30 +947,116 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
         {
           title: 'Java-Projects Monorepo (11 projects)',
           description:
-            'Includes research recommendation engine, report orchestrator, anti-SSRF call-for-proposals analyzer, and pessimistic-lock room scheduler.',
+            'Collection of microservices, REST APIs, and AI agents built with Java 21 and Spring Boot 3.',
           stack: ['Java 21', 'Spring Boot 3', 'LLMs'],
           repoUrl: 'https://github.com/AndreLuismain/Java-Projects',
         },
         {
-          title: 'Simulador de Aula do Simões (16-bit Assembly & C)',
+          title: 'Research Recommendation Engine',
           description:
-            '16-bit Assembly game built for the ICMC-USP custom processor with direct video-memory rendering and a C CPU/ALU emulator.',
-          stack: ['Assembly', 'C'],
-          repoUrl: 'https://github.com/AndreLuismain/Simulador-de-Aula-do-Simoes',
+            'ETL pipeline with SHA-256 deduplication and hybrid ranking (70% deterministic + 30% semantic via LLM).',
+          stack: ['Java 21', 'Spring Boot 3', 'LLMs'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/11-motor-recomendacao-pesquisas',
         },
         {
-          title: 'EICerrado (Unity 6 & C#)',
+          title: 'Research Grants Analyzer (Anti-SSRF)',
           description:
-            '3D educational game about the Brazilian Cerrado biome with NavMesh wildlife AI, Raycasting/Frustum photography scoring, and 13 decoupled namespaces.',
-          stack: ['C#', 'Unity 6'],
-          repoUrl: 'https://github.com/AndreLuismain/JogoCerrado',
+            'Automated crawling with anti-SSRF defense, per-domain rate limiting, and structured extraction via Gemini API.',
+          stack: ['Java 21', 'WebFlux', 'PostgreSQL'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/analisador-editais-ic',
         },
         {
           title: 'Active Directory Automation (PowerShell & Java LDAP)',
           description:
             'Bulk OU/user provisioning via CSV, GPO security hardening, and a Java LDAP/JNDI directory query module.',
           stack: ['PowerShell', 'Active Directory', 'Java 21'],
-          repoUrl: 'https://github.com/AndreLuismain/senai-security-active-directory',
+          repoUrl:
+            'https://github.com/AndreLuismain/senai-security-active-directory',
+        },
+      ],
+      monorepoProjects: [
+        {
+          code: '08',
+          title: 'Pix Instant Payment Simulator',
+          description:
+            'Integer-cents financial engine with deterministic deadlock prevention (UUID-ordered SELECT FOR UPDATE), Append-Only Ledger, Transactional Outbox, and idempotency.',
+          stack: ['Java 21', 'Spring Boot 3', 'JPA', 'Flyway', 'PostgreSQL'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/08-simulador-transacoes-pix',
+        },
+        {
+          code: '09',
+          title: 'Reactive AI Agents API Gateway',
+          description:
+            'Non-blocking Spring WebFlux gateway featuring Token Bucket rate limiting, prompt complexity routing (FAST vs. ROBUST), and X-Correlation-Id.',
+          stack: ['Java 21', 'Spring WebFlux', 'Project Reactor'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/09-api-gateway-agentes',
+        },
+        {
+          code: '10',
+          title: 'Legacy Code Documentation Agent',
+          description:
+            'Static analysis and automated docs (COBOL, Pascal, C, Java) with path traversal defense, credential sanitization, and SHA-256 inference cache.',
+          stack: ['Java 21', 'Spring Boot 3', 'SHA-256', 'REST'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/10-agente-documentador-legado',
+        },
+        {
+          code: '11',
+          title: 'Research Recommendation Engine',
+          description:
+            'ETL pipeline with SHA-256 hash deduplication and hybrid ranking (deterministic + LLM semantic scoring) with graceful fallback.',
+          stack: ['Java 21', 'Spring Boot 3', 'JPA', 'PostgreSQL'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/11-motor-recomendacao-pesquisas',
+        },
+        {
+          code: '07',
+          title: 'Lab & Room Concurrent Scheduler',
+          description:
+            'Pessimistic locking (PESSIMISTIC_WRITE) against double-booking, interval-overlap detection, and analytical CSV export.',
+          stack: ['Java 21', 'Spring Boot 3', 'JPA', 'Flyway'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/07-agendamento-laboratorios-salas',
+        },
+        {
+          code: '06',
+          title: 'Research Report Orchestration API',
+          description:
+            'Idempotent ingestion of weekly research logs, LLM-based effort classification with heuristic fallback, and Markdown report compilation.',
+          stack: ['Java 21', 'Spring Boot 3', 'JPA', 'Flyway'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/06-api-orquestracao-relatorios-ic',
+        },
+        {
+          code: '05',
+          title: 'Research Grants Analyzer',
+          description:
+            'Automated collector with anti-SSRF protection, per-domain rate limiting, asynchronous processing (@Async), and Gemini API extraction.',
+          stack: ['Java 21', 'Spring Boot 3', 'WebFlux', 'PostgreSQL'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/analisador-editais-ic',
+        },
+        {
+          code: '04',
+          title: 'Power Grid Works Management API',
+          description:
+            'Layered RESTful API for electrical infrastructure schedules and budgets backed by containerized PostgreSQL via Docker Compose.',
+          stack: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Docker'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/04%20API%20Gerenciamento%20Obras',
+        },
+        {
+          code: '03',
+          title: 'ANEEL Regulatory Data Analyzer',
+          description:
+            'In-memory analytical processor for power-sector regulatory CSVs using Java Streams API and BigDecimal precision.',
+          stack: ['Java 21', 'Streams API', 'CSV'],
+          repoUrl:
+            'https://github.com/AndreLuismain/Java-Projects/tree/main/03%20Analisador%20Dados%20Aneel',
         },
       ],
     },
@@ -881,13 +1075,13 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
           icon: 'flask',
           current: true,
           descriptionParts: [
-            'Hybrid data architecture (PostgreSQL + JSONB/GIN) and streaming Java 21 ETL pipeline for ',
-            { term: 'ANEEL' },
-            ' regulatory auditing, supported by a ',
+            'Research funded by ',
             { term: 'FAPESP' },
-            ' research fellowship under Prof. Dr. Danilo Hernane Spatti.',
+            ' under Prof. Dr. Danilo Hernane Spatti, investigating hybrid database architectures and multi-model persistence in PostgreSQL 15+ — combining relational accounting tables (MCSE/MCPSE) with semi-structured BDGD geospatial data in JSONB and inverted GIN indexes. Applied to regulatory compliance auditing and ',
+            { term: 'ANEEL' },
+            ' Periodic Tariff Reviews in the power sector, including a streaming Java 21 ETL pipeline (Jackson Streaming API + Hibernate) and a Spring Boot 3 REST API.',
           ],
-          skills: ['Java 21', 'PostgreSQL / JSONB', 'Spring Boot 3', 'Docker'],
+          skills: ['Java 21', 'Spring Boot 3', 'PostgreSQL / JSONB', 'Docker'],
         },
         {
           id: 'pellegrino',
@@ -972,7 +1166,8 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       copyButton: 'Copy',
       copiedButton: 'Copied!',
       location: 'São Carlos, SP · ICMC-USP',
-      builtWith: 'React · TypeScript · Tailwind · Framer Motion',
+      builtWith:
+        'Artificial Intelligence · LLMs · Backend Engineering · Intelligent Architecture',
     },
   },
 };

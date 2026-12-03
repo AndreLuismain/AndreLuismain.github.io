@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Terminal, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  LayoutGrid,
+  Terminal,
+  X,
+} from 'lucide-react';
 import {
   TRANSLATIONS,
   type FeaturedProjectItem,
@@ -33,19 +40,23 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
   const t = TRANSLATIONS[lang].projects;
   const [selectedProject, setSelectedProject] =
     useState<FeaturedProjectItem | null>(null);
+  const [moreModalOpen, setMoreModalOpen] = useState(false);
 
   const activeModalProject = selectedProject
     ? (t.featured.find((p) => p.id === selectedProject.id) ?? selectedProject)
     : null;
 
   useEffect(() => {
-    if (!activeModalProject) return;
+    if (!activeModalProject && !moreModalOpen) return;
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') setSelectedProject(null);
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+        setMoreModalOpen(false);
+      }
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeModalProject]);
+  }, [activeModalProject, moreModalOpen]);
 
   return (
     <section id="projetos" className="scroll-mt-16 py-20 sm:py-28">
@@ -55,19 +66,13 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
         >
-          <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#D6B98C]">
-              {t.eyebrow}
-            </p>
-            <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F7F5F0] sm:text-4xl">
-              {t.title}
-            </h2>
-          </div>
-          <p className="max-w-sm font-mono text-xs text-[#A1A1AA]">
-            {t.subtitle}
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#D6B98C]">
+            {t.eyebrow}
           </p>
+          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F7F5F0] sm:text-4xl">
+            {t.title}
+          </h2>
         </motion.div>
 
         {/* Featured 2x2 Visual Cards Grid */}
@@ -181,7 +186,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
           ))}
         </div>
 
-        {/* Compact Additional Projects List */}
+        {/* Compact Additional Projects List + "Ver mais" Modal Trigger */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -189,13 +194,21 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="mt-14"
         >
-          <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <div className="mb-5 flex items-center justify-between gap-4">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#D6B98C]">
               {t.otherTitle}
             </h3>
-            <span className="font-mono text-xs text-[#A1A1AA]">
-              {t.otherSubtitle}
-            </span>
+
+            <motion.button
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setMoreModalOpen(true)}
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D6B98C]/30 bg-[#16161A]/90 px-3.5 py-1.5 font-mono text-xs font-medium text-[#E8D3B0] transition-all duration-200 hover:border-[#D6B98C]/65 hover:bg-[#D6B98C]/15 hover:text-[#F2DFB6] hover:shadow-[0_0_18px_rgba(214,185,140,0.2)]"
+            >
+              <LayoutGrid className="h-3.5 w-3.5 text-[#C9A461] transition-transform duration-200 group-hover:scale-110" />
+              <span>{t.viewMore}</span>
+            </motion.button>
           </div>
 
           <ul className="divide-y divide-[#D6B98C]/[0.12] overflow-hidden rounded-2xl border border-[#D6B98C]/[0.16] bg-[#16161A]/85 backdrop-blur-xl">
@@ -240,7 +253,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
         </motion.div>
       </div>
 
-      {/* Project Details Modal */}
+      {/* Featured Project Details Modal */}
       <AnimatePresence>
         {activeModalProject && (
           <motion.div
@@ -347,6 +360,125 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                   <GitHubIcon className="h-4 w-4" />
                   <span>{t.viewGithub}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
+                </motion.a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Monorepo "Ver mais" Catalog Modal */}
+      <AnimatePresence>
+        {moreModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMoreModalOpen(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="monorepo-modal-title"
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#D6B98C]/40 bg-[#111114]/95 backdrop-blur-xl shadow-[0_28px_80px_rgba(0,0,0,0.92),0_0_45px_rgba(214,185,140,0.16)]"
+            >
+              {/* Modal Header */}
+              <div className="flex items-start justify-between gap-4 border-b border-[#D6B98C]/[0.16] bg-[#16161A]/90 px-6 py-5">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D6B98C]">
+                    {t.monoModalEyebrow}
+                  </p>
+                  <h3
+                    id="monorepo-modal-title"
+                    className="mt-1 text-xl font-bold tracking-tight text-[#F7F5F0]"
+                  >
+                    {t.monoModalTitle}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA] sm:text-sm">
+                    {t.monoModalDescription}
+                  </p>
+                </div>
+
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.94 }}
+                  onClick={() => setMoreModalOpen(false)}
+                  aria-label={t.closeModal}
+                  className="shrink-0 cursor-pointer rounded-lg border border-[#D6B98C]/25 bg-[#111114] p-2 text-[#A1A1AA] transition-colors hover:border-[#D6B98C]/55 hover:text-[#F7F5F0]"
+                >
+                  <X className="h-4 w-4" />
+                </motion.button>
+              </div>
+
+              {/* Scrollable Catalog List */}
+              <div className="flex-1 overflow-y-auto px-6 py-5">
+                <ul className="space-y-3">
+                  {t.monorepoProjects.map((proj) => (
+                    <li
+                      key={proj.code}
+                      className="group rounded-xl border border-[#D6B98C]/[0.14] bg-[#16161A]/85 p-4 transition-all duration-200 hover:border-[#D6B98C]/45 hover:bg-[#16161A]"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <a
+                          href={proj.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-w-0 flex-1"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span className="rounded-md border border-[#D6B98C]/30 bg-[#D6B98C]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#E8D3B0]">
+                              {proj.code}
+                            </span>
+                            <h4 className="text-sm font-bold tracking-tight text-[#F7F5F0] transition-colors group-hover:text-[#F2DFB6] sm:text-base">
+                              {proj.title}
+                            </h4>
+                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA] sm:text-sm">
+                            {proj.description}
+                          </p>
+                        </a>
+
+                        <motion.a
+                          href={proj.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          whileTap={{ scale: 0.94 }}
+                          aria-label={`${proj.code} · ${proj.title}`}
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D6B98C]/20 bg-[#0B0B0D]/80 text-[#A1A1AA] transition-colors group-hover:border-[#D6B98C]/55 group-hover:text-[#F2DFB6]"
+                        >
+                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </motion.a>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {proj.stack.map((tech) => (
+                          <TechBadge key={tech} label={tech} size="xs" />
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Centered Modal Footer CTA */}
+              <div className="flex items-center justify-center border-t border-[#D6B98C]/[0.16] bg-[#16161A]/95 px-6 py-4">
+                <motion.a
+                  href={t.monoRepoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#C9A461] via-[#D6B98C] to-[#F2DFB6] px-5 py-2.5 text-xs font-bold text-[#0B0B0D] shadow-[0_0_24px_rgba(214,185,140,0.35)] transition-shadow hover:shadow-[0_0_32px_rgba(242,223,182,0.5)] sm:text-sm"
+                >
+                  <GitHubIcon className="h-4 w-4" />
+                  <span>{t.monoModalFooterCta}</span>
+                  <ArrowUpRight className="h-4 w-4" />
                 </motion.a>
               </div>
             </motion.div>
