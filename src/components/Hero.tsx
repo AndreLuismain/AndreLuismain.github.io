@@ -8,6 +8,7 @@ import {
   Copy,
   Database,
   FileText,
+  GraduationCap,
   Layers,
   Mail,
   Network,
@@ -23,11 +24,12 @@ import { GitHubIcon, LinkedInIcon } from './Icons';
 
 interface HeroProps {
   lang: Language;
-  onOpenResume: () => void;
 }
 
 function StatIcon({ icon }: { icon: HeroStatItem['icon'] }) {
   switch (icon) {
+    case 'graduation':
+      return <GraduationCap className="h-4 w-4 text-[#D6B98C]" />;
     case 'code':
       return <Code2 className="h-4 w-4 text-[#D6B98C]" />;
     case 'layers':
@@ -39,8 +41,9 @@ function StatIcon({ icon }: { icon: HeroStatItem['icon'] }) {
   }
 }
 
-export function Hero({ lang, onOpenResume }: HeroProps) {
+export function Hero({ lang }: HeroProps) {
   const t = TRANSLATIONS[lang].hero;
+  const resumeHref = CONTACTS.resumePdfs[lang];
   const typedText = useTypewriter({
     phrases: t.roles,
     resetKey: lang,
@@ -155,16 +158,17 @@ export function Hero({ lang, onOpenResume }: HeroProps) {
                 <ArrowUpRight className="h-4 w-4 text-[#A1A1AA] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#F2DFB6]" />
               </motion.a>
 
-              <motion.button
-                type="button"
-                onClick={onOpenResume}
+              <motion.a
+                href={resumeHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.96 }}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-[#16161A]/70 px-5 py-3.5 text-sm font-medium text-[#E8D3B0] transition-colors duration-200 hover:border-[#D6B98C]/45 hover:bg-[#16161A]"
               >
                 <FileText className="h-4 w-4 text-[#D6B98C]" />
                 <span>{t.resumeCta}</span>
-              </motion.button>
+              </motion.a>
             </div>
 
             {/* Discreet Circular Social Icons + Copy Email */}

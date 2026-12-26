@@ -26,7 +26,7 @@ export interface TermPopupContent {
 export interface HeroStatItem {
   value: string;
   label: string;
-  icon: 'code' | 'layers' | 'network' | 'database';
+  icon: 'graduation' | 'code' | 'layers' | 'network' | 'database';
 }
 
 export interface TerminalLine {
@@ -105,6 +105,10 @@ export const CONTACTS = {
   linkedinHandle: 'linkedin.com/in/andré-luís-main',
   email: 'andreluis.souza@usp.br',
   avatarPath: './avatar.jpg',
+  resumePdfs: {
+    pt: './cv-pt.pdf',
+    en: './cv-en.pdf',
+  },
   copyrightYear: 2026,
 } as const;
 
@@ -337,7 +341,7 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       copyEmailLabel: 'Copiar e-mail',
       copiedLabel: 'Copiado!',
       stats: [
-        { value: '4+ Anos', label: 'Desenvolvedor de Software', icon: 'code' },
+        { value: 'ICMC-USP', label: 'Bacharelado em Sistemas de Informação', icon: 'graduation' },
         { value: '15+ Projetos', label: 'APIs Java, IA & Sistemas', icon: 'layers' },
         { value: 'Técnico em Redes', label: 'Formado pelo SENAI', icon: 'network' },
         { value: 'Pesquisador de Dados', label: 'Bolsista FAPESP · ICMC-USP', icon: 'database' },
@@ -781,7 +785,7 @@ export const TRANSLATIONS: Record<Language, PortfolioTranslation> = {
       copyEmailLabel: 'Copy email',
       copiedLabel: 'Copied!',
       stats: [
-        { value: '4+ Years', label: 'Software Developer', icon: 'code' },
+        { value: 'ICMC-USP', label: 'B.Sc. in Information Systems', icon: 'graduation' },
         { value: '15+ Projects', label: 'Java APIs, AI & Systems', icon: 'layers' },
         { value: 'Network Technician', label: 'SENAI Graduate', icon: 'network' },
         { value: 'Data Researcher', label: 'FAPESP Scholar · ICMC-USP', icon: 'database' },

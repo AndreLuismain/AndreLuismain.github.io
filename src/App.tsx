@@ -130,7 +130,7 @@ export function App() {
             hideOnDesktop={pastHero}
           />
           <main>
-            <Hero lang={lang} onOpenResume={() => setResumeOpen(true)} />
+            <Hero lang={lang} />
             <AboutSection lang={lang} />
             <ProjectsSection lang={lang} />
             <ExperienceSection lang={lang} />
